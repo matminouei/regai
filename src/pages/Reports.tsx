@@ -2,7 +2,8 @@ import { useProject } from "../data/projects";
 import { Printer } from "lucide-react";
 import { Title, Results, Links, Path } from "../components/UI";
 export default function Reports() {
-  const { project, purpose, frameworks, reqs, findings } = useProject();
+  const { entries, party, project, purpose, frameworks, reqs, findings } =
+    useProject();
   return (
     <>
       <Title
@@ -42,6 +43,22 @@ export default function Reports() {
             — {r.action}
           </p>
         ))}
+        {entries.some((e) => e.response.answer) && (
+          <>
+            <h3>CRA self-assessment · {party.name}</h3>
+            <p>
+              Unverified declarations are excluded from the examiner totals.
+            </p>
+            {entries
+              .filter((e) => e.response.answer)
+              .map(({ d, status, pending, response }) => (
+                <p key={d.id}>
+                  <b>{d.title}</b> — {status} · {pending} pending follow-ups.{" "}
+                  {response.note}
+                </p>
+              ))}
+          </>
+        )}
         <h3>Decision traceability</h3>
         <Path r={reqs[0]} />
         <h3>Applicable requirements</h3>

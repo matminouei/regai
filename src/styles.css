@@ -659,3 +659,50 @@ dialog button,
   color: #21897f;
   fill: #d7f0ec;
 }
+.scope {
+  padding: 10px 0;
+  border: none;
+  box-shadow: none;
+  margin: 0;
+}
+.scope summary {
+  font-size: 14px;
+  color: var(--teal);
+}
+button.duty {
+  display: block;
+  width: 100%;
+  text-align: left;
+  background: white;
+  color: #445770;
+  padding: 12px;
+}
+.duty[aria-pressed="true"] {
+  background: #e2f5f0;
+  color: var(--teal);
+}
+.duty small {
+  margin-bottom: 4px;
+}
+.follow {
+  background: #f5f8fb;
+  padding: 16px;
+  border-left: 3px solid var(--teal);
+  margin-bottom: 16px;
+}
+.follow.alert {
+  background: #fffbeb;
+  border-color: #d97706;
+}
+.follow label {
+  margin: 8px 0;
+}
+#question textarea {
+  display: block;
+  width: 100%;
+  border: 1px solid #cdd9e2;
+  border-radius: 7px;
+  padding: 10px;
+  font-weight: 400;
+  margin-top: 5px;
+}

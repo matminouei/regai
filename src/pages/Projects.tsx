@@ -1,3 +1,4 @@
+import PartySelect from "../components/PartySelect";
 import { useProject } from "../data/projects";
 import { Link } from "react-router-dom";
 import { Title, Results, Details } from "../components/UI";
@@ -14,6 +15,8 @@ export default function Projects() {
           <Link to="/product-model">Product Model →</Link>
           <Link to="/examiner">Autonomous Examiner →</Link>
         </div>
+        <PartySelect />
+        <Link to="/guided">Full CRA self-assessment →</Link>
         <h3>Latest assessment</h3>
         <Results items={reqs} />
       </section>

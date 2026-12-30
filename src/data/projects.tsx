@@ -1,3 +1,4 @@
+import { cra, review, type Responses } from "./questionnaire";
 import {
   createContext,
   useContext,
@@ -68,6 +69,8 @@ export type Project = {
   name: string;
   purpose: string;
   profile: Profile;
+  partyId?: string;
+  responses?: Responses;
 };
 export const templates = Object.entries(profiles).map(([id, p]) => ({
   id,
@@ -76,6 +79,9 @@ export const templates = Object.entries(profiles).map(([id, p]) => ({
   profile: id as Profile,
 }));
 function workspace(item: Project) {
+  const party =
+    cra.parties.find((p) => p.id === item.partyId) ?? cra.parties[0];
+  const entries = review(party, item.responses ?? {});
   const profile = profiles[item.profile];
   const { ai, data, safety, os, radio, scope } = profile;
   const values: Record<string, string> = {
@@ -121,6 +127,8 @@ function workspace(item: Project) {
       reqs.length,
   );
   return {
+    party,
+    entries,
     project: item.name,
     purpose: item.purpose,
     profile,

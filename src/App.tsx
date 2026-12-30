@@ -23,6 +23,7 @@ import {
   FolderKanban,
   Files,
   Boxes,
+  ClipboardCheck,
   ScanLine,
   TableProperties,
   FileSearch,
@@ -42,6 +43,7 @@ import Coverage from "./pages/Coverage";
 import Projects from "./pages/Projects";
 import Documents from "./pages/Documents";
 
+import Guided from "./pages/Guided";
 import Examiner from "./pages/Examiner";
 import Assessment from "./pages/Assessment";
 import Findings from "./pages/Findings";
@@ -131,6 +133,13 @@ const routes = [
     title: "Autonomous Examiner",
     Icon: ScanLine,
     Page: Examiner,
+  },
+  {
+    group: "",
+    path: "/guided",
+    title: "Guided Self-Assessment",
+    Icon: ClipboardCheck,
+    Page: Guided,
   },
   {
     group: "",

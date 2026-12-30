@@ -1,0 +1,2652 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="tool">
+  <meta name="design-style" content="handbook">
+  <title>EU Cyber Resilience Act — Accountable Party Duty Questionnaire</title>
+  <link href="https://fonts.googleapis.com/css2?family=Public+Sans:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* Page and surfaces (Handbook) */
+      --background: #ffffff;
+      --surface-container-low: #f3f2f1;
+      --surface-container: #e8e7e5;
+      --surface-container-high: #dbdad9;
+
+      /* Ink */
+      --on-surface: #0b0c0c;
+      --on-surface-variant: #505a5f;
+
+      /* Rules */
+      --outline: #0b0c0c;
+      --outline-variant: #b1b4b6;
+
+      /* Accents */
+      --primary: #162e51;
+      --on-primary: #ffffff;
+      --primary-container: #d2e2f1;
+      --on-primary-container: #0c2d4a;
+      --secondary: #4c2c92;
+      --tertiary: #1a569e;
+      --error: #d4351c;
+      --on-error: #ffffff;
+
+      /* Semantic */
+      --positive: #00703c;
+      --positive-container: #e3f2eb;
+      --on-positive-container: #004d29;
+      --warning: #944a00;
+      --warning-container: #fdf0e1;
+      --on-warning-container: #663300;
+      --focus: #ffdd00;
+
+      /* Data series */
+      --data-1: #1a569e;
+      --data-2: #c75a0a;
+      --data-3: #28a197;
+      --data-4: #4c2c92;
+      --data-context: #b1b4b6;
+
+      /* Fonts */
+      --font-headline: 'Public Sans', sans-serif;
+      --font-body: 'Public Sans', sans-serif;
+      --font-label: 'Public Sans', sans-serif;
+
+      /* Shape */
+      --rounded: 0;
+      --rounded-lg: 0;
+      --rounded-full: 0;
+
+      /* Style effects */
+      --top-index-rule: 6px solid var(--primary);
+      --inset-rule: 5px solid var(--tertiary);
+      --error-rule: 5px solid var(--error);
+      --positive-rule: 5px solid var(--positive);
+      --warning-rule: 5px solid var(--warning);
+      --button-ground: 0 2px 0 #091526;
+      --button-ground-secondary: 0 2px 0 #858686;
+      --focus-yellow: #ffdd00;
+      --focus-ring: 3px solid var(--focus-yellow);
+      --focus-bar: inset 0 0 0 2px var(--on-surface);
+      --focus-underline: 0 -2px var(--focus-yellow), 0 4px var(--on-surface);
+
+      /* Type scale (Focused Tool) */
+      --display-size: clamp(1.75rem, 1.4rem + 1.2vw, 2.25rem);
+      --headline-size: clamp(1.25rem, 1.1rem + 0.5vw, 1.5rem);
+      --subhead-size: clamp(1.0625rem, 1rem + 0.25vw, 1.1875rem);
+      --body-size: clamp(0.9375rem, 0.9rem + 0.15vw, 1rem);
+      --label-size: 0.75rem;
+
+      /* Spacing scale (4pt base) */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 6rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+    header { position: static !important; }
+
+    .page-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-lg);
+      padding: var(--space-lg);
+      max-width: 1200px;
+      margin: 0 auto;
+      overflow: hidden;
+    }
+    .page-grid * { min-width: 0; }
+
+    button, input, select, textarea {
+      font-family: inherit;
+      font-size: inherit;
+      color: inherit;
+    }
+
+    /* Focus states (Handbook Treatment 4) */
+    button:focus-visible,
+    input:focus-visible,
+    select:focus-visible,
+    textarea:focus-visible {
+      outline: var(--focus-ring);
+      outline-offset: 0;
+      box-shadow: var(--focus-bar);
+    }
+
+    /* Top Index Rule (Handbook Treatment 1) */
+    .index-header {
+      border-top: var(--top-index-rule);
+      border-bottom: 1px solid var(--on-surface);
+      padding: var(--space-sm) 0;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+    .index-meta {
+      color: var(--on-surface-variant);
+      font-weight: 600;
+    }
+
+    .title-block {
+      max-width: 68ch;
+    }
+    .title-block h1 {
+      margin: 0 0 var(--space-sm) 0;
+      font-family: var(--font-headline);
+      font-weight: 800;
+      font-size: var(--display-size);
+      line-height: 1.1;
+      letter-spacing: -0.01em;
+      color: var(--on-surface);
+    }
+    .title-block p {
+      margin: 0;
+      color: var(--on-surface-variant);
+      font-size: var(--subhead-size);
+      line-height: 1.5;
+    }
+
+    /* Status Tags (square, pale blue or semantic) */
+    .status-tag {
+      display: inline-block;
+      padding: var(--space-xs) var(--space-sm);
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      border-radius: var(--rounded-full);
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      white-space: nowrap;
+    }
+    .status-tag--active {
+      background: var(--warning-container);
+      color: var(--on-warning-container);
+    }
+    .status-tag--done {
+      background: var(--positive-container);
+      color: var(--on-positive-container);
+    }
+    .status-tag--gap {
+      background: var(--background);
+      color: var(--error);
+      border: 1px solid var(--error);
+    }
+
+    /* Step Badges (Handbook Treatment 1) */
+    .step-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 28px;
+      height: 28px;
+      padding: 0 var(--space-xs);
+      background: var(--primary);
+      color: var(--on-primary);
+      font-weight: 800;
+      font-size: 0.8125rem;
+      flex-shrink: 0;
+    }
+
+    /* Grounded Buttons (Handbook Treatment 3) */
+    .button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-sm);
+      min-height: 44px;
+      font: 600 var(--body-size)/1.2 var(--font-label);
+      background: var(--primary);
+      color: var(--on-primary);
+      border: 0;
+      border-radius: var(--rounded);
+      padding: var(--space-sm) var(--space-md);
+      box-shadow: var(--button-ground);
+      cursor: pointer;
+      text-align: left;
+      transition: background-color var(--dur-micro) var(--ease-out), transform var(--dur-micro) var(--ease-out);
+    }
+    .button:hover:not(:disabled) {
+      background: var(--on-primary-container);
+    }
+    .button:active:not(:disabled) {
+      transform: translateY(2px);
+      box-shadow: none;
+    }
+    .button:disabled {
+      opacity: 0.55;
+      cursor: not-allowed;
+    }
+    .button--secondary {
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      box-shadow: var(--button-ground-secondary);
+      border: 1px solid var(--outline-variant);
+    }
+    .button--secondary:hover:not(:disabled) {
+      background: var(--surface-container);
+    }
+    .button--danger-armed {
+      background: var(--background);
+      color: var(--error);
+      border: 2px solid var(--error);
+      box-shadow: none;
+    }
+
+    /* Party Selector */
+    .section-label-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: var(--space-sm);
+      margin-bottom: var(--space-sm);
+    }
+    .section-heading {
+      margin: 0;
+      font-family: var(--font-headline);
+      font-weight: 800;
+      font-size: var(--headline-size);
+      line-height: 1.15;
+      letter-spacing: -0.01em;
+    }
+    .party-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr));
+      gap: var(--space-sm);
+    }
+    .party-btn {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: var(--space-xs);
+      min-height: 44px;
+      padding: var(--space-md);
+      background: var(--background);
+      border: 2px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      cursor: pointer;
+      text-align: left;
+      transition: background-color var(--dur-micro) var(--ease-out);
+    }
+    .party-btn:hover {
+      background: var(--surface-container-low);
+      border-color: var(--outline);
+    }
+    .party-btn[aria-pressed="true"] {
+      background: var(--primary-container);
+      border-color: var(--primary);
+      border-left-width: 5px;
+      color: var(--on-primary-container);
+    }
+    .party-btn-title {
+      font-weight: 700;
+      font-size: var(--body-size);
+      line-height: 1.25;
+    }
+    .party-btn-meta {
+      display: flex;
+      width: 100%;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      font-variant-numeric: tabular-nums;
+    }
+    .party-btn[aria-pressed="true"] .party-btn-meta {
+      color: var(--on-primary-container);
+    }
+
+    /* Key Figures Summary Strip (Handbook Treatment 2) */
+    .summary-strip-wrapper {
+      container-type: inline-size;
+    }
+    .summary-strip {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: var(--space-md);
+    }
+    @container (max-width: 720px) {
+      .summary-strip {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+    @container (max-width: 400px) {
+      .summary-strip {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+    .inset-figure {
+      border-left: var(--inset-rule);
+      background: var(--surface-container-low);
+      padding: var(--space-md);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .inset-figure--error {
+      border-left: var(--error-rule);
+      background: var(--background);
+      border-top: 1px solid var(--outline-variant);
+      border-right: 1px solid var(--outline-variant);
+      border-bottom: 1px solid var(--outline-variant);
+    }
+    .inset-figure--positive {
+      border-left: var(--positive-rule);
+    }
+    .inset-figure--warning {
+      border-left: var(--warning-rule);
+    }
+    .figure-label {
+      font-size: var(--label-size);
+      font-weight: 700;
+      color: var(--on-surface-variant);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+    .figure-value {
+      font-size: var(--headline-size);
+      font-weight: 800;
+      line-height: 1.1;
+      font-variant-numeric: tabular-nums;
+      color: var(--on-surface);
+    }
+    .inset-figure--error .figure-value {
+      color: var(--error);
+    }
+    .figure-desc {
+      font-size: 0.875rem;
+      color: var(--on-surface-variant);
+    }
+
+    /* Action & Filter Toolbar */
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: var(--space-md);
+      padding-bottom: var(--space-md);
+      border-bottom: 1px solid var(--outline-variant);
+    }
+    .filter-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      align-items: center;
+    }
+    .filter-label {
+      font-weight: 700;
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--on-surface-variant);
+      margin-right: var(--space-xs);
+    }
+    .filter-btn {
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      background: var(--background);
+      border: 2px solid var(--outline-variant);
+      font-weight: 600;
+      font-size: 0.875rem;
+      cursor: pointer;
+    }
+    .filter-btn[aria-pressed="true"] {
+      background: var(--primary-container);
+      border-color: var(--primary);
+      color: var(--on-primary-container);
+    }
+    .action-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      align-items: center;
+    }
+    .inline-feedback {
+      font-size: 0.875rem;
+      font-weight: 600;
+      color: var(--positive);
+      min-height: 1.25em;
+    }
+
+    /* Asymmetric Two-Column Workspace */
+    .workspace-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 2fr) minmax(280px, 1fr);
+      gap: var(--space-xl);
+      align-items: start;
+    }
+
+    /* Inset Scope Callout */
+    .inset-callout {
+      border-left: var(--inset-rule);
+      background: var(--surface-container-low);
+      padding: var(--space-md) var(--space-lg);
+      margin-bottom: var(--space-lg);
+    }
+    .inset-callout h2 {
+      margin: 0 0 var(--space-xs) 0;
+      font-size: var(--subhead-size);
+      font-weight: 800;
+    }
+    .inset-callout p {
+      margin: 0;
+      color: var(--on-surface);
+      max-width: 65ch;
+    }
+    .inset-callout-meta {
+      margin-top: var(--space-sm);
+      font-size: 0.875rem;
+      color: var(--on-surface-variant);
+    }
+
+    /* Duty Question Blocks */
+    .duty-list {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xl);
+    }
+    .duty-item {
+      border-top: 2px solid var(--on-surface);
+      padding-top: var(--space-md);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+    .duty-item--gap {
+      border-top-color: var(--error);
+    }
+    .duty-header {
+      display: flex;
+      align-items: flex-start;
+      gap: var(--space-md);
+    }
+    .duty-title-wrap {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .duty-title-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: var(--space-sm);
+    }
+    .duty-title {
+      margin: 0;
+      font-size: var(--subhead-size);
+      font-weight: 800;
+      line-height: 1.25;
+    }
+    .duty-citation {
+      font-size: 0.875rem;
+      color: var(--on-surface-variant);
+    }
+    .duty-question {
+      margin: 0;
+      font-weight: 700;
+      font-size: var(--body-size);
+      max-width: 65ch;
+    }
+    .duty-hint {
+      margin: 0;
+      color: var(--on-surface-variant);
+      font-size: 0.9375rem;
+      max-width: 65ch;
+    }
+
+    /* Answer Choices (44px+ targets, 8px+ gap) */
+    .answer-fieldset {
+      border: 0;
+      margin: 0;
+      padding: 0;
+    }
+    .answer-legend {
+      font-weight: 700;
+      font-size: 0.875rem;
+      margin-bottom: var(--space-sm);
+      color: var(--on-surface);
+    }
+    .answer-options {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+    .choice-btn {
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      background: var(--background);
+      border: 2px solid var(--outline);
+      border-radius: var(--rounded);
+      font-weight: 600;
+      font-size: 0.9375rem;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-sm);
+      transition: background-color var(--dur-micro) var(--ease-out);
+    }
+    .choice-btn:hover {
+      background: var(--surface-container-low);
+    }
+    .choice-btn[aria-checked="true"] {
+      background: var(--primary-container);
+      border-color: var(--primary);
+      color: var(--on-primary-container);
+    }
+    .choice-btn[data-val="yes"][aria-checked="true"] {
+      background: var(--positive-container);
+      border-color: var(--positive);
+      color: var(--on-positive-container);
+    }
+    .choice-btn[data-val="no"][aria-checked="true"] {
+      background: var(--background);
+      border-color: var(--error);
+      color: var(--error);
+      box-shadow: inset 4px 0 0 var(--error);
+    }
+    .choice-btn[data-val="partial"][aria-checked="true"] {
+      background: var(--warning-container);
+      border-color: var(--warning);
+      color: var(--on-warning-container);
+    }
+
+    /* Follow-up Drawer */
+    .followup-stack {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+      margin-top: var(--space-xs);
+    }
+    .followup-box {
+      border-left: var(--inset-rule);
+      background: var(--surface-container-low);
+      padding: var(--space-md);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+    .followup-box--alert {
+      border-left: var(--error-rule);
+      background: var(--background);
+      border-top: 1px solid var(--outline-variant);
+      border-right: 1px solid var(--outline-variant);
+      border-bottom: 1px solid var(--outline-variant);
+    }
+    .followup-kicker {
+      font-size: var(--label-size);
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--tertiary);
+    }
+    .followup-box--alert .followup-kicker {
+      color: var(--error);
+    }
+    .followup-prompt {
+      margin: 0;
+      font-weight: 700;
+      max-width: 65ch;
+    }
+    .followup-guidance {
+      margin: 0;
+      font-size: 0.875rem;
+      color: var(--on-surface-variant);
+      max-width: 65ch;
+    }
+    .followup-box--alert .followup-guidance-error {
+      margin: 0;
+      font-size: 0.875rem;
+      font-weight: 700;
+      color: var(--error);
+      max-width: 65ch;
+    }
+
+    /* Note Input (always-visible label above) */
+    .note-field {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+      max-width: 65ch;
+    }
+    .note-label {
+      font-weight: 700;
+      font-size: 0.875rem;
+      color: var(--on-surface);
+    }
+    .note-hint {
+      font-size: 0.8125rem;
+      color: var(--on-surface-variant);
+    }
+    .note-input {
+      width: 100%;
+      min-height: 52px;
+      padding: var(--space-sm);
+      background: var(--background);
+      border: 2px solid var(--outline);
+      border-radius: var(--rounded);
+      resize: vertical;
+    }
+
+    /* Side Column Panels */
+    .side-column {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xl);
+    }
+    .side-section h2 {
+      margin: 0 0 var(--space-sm) 0;
+      font-size: var(--subhead-size);
+      font-weight: 800;
+      border-bottom: 2px solid var(--on-surface);
+      padding-bottom: var(--space-xs);
+    }
+
+    /* Ruled Tables (Handbook: no vertical lines, hairline rows, tabular nums) */
+    .ruled-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.875rem;
+    }
+    .ruled-table th {
+      text-align: left;
+      font-weight: 700;
+      padding: var(--space-sm) var(--space-xs);
+      border-bottom: 2px solid var(--on-surface);
+    }
+    .ruled-table th.num,
+    .ruled-table td.num {
+      text-align: right;
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+    .ruled-table td {
+      padding: var(--space-sm) var(--space-xs);
+      border-bottom: 1px solid var(--outline-variant);
+      vertical-align: top;
+    }
+    .table-link-btn {
+      background: none;
+      border: 0;
+      padding: var(--space-xs) 0;
+      color: var(--tertiary);
+      font-weight: 700;
+      text-decoration: underline;
+      text-underline-offset: 3px;
+      cursor: pointer;
+      text-align: left;
+    }
+    .table-link-btn:hover {
+      text-decoration-thickness: 3px;
+    }
+    .table-link-btn:focus-visible {
+      outline: none;
+      background: var(--focus-yellow);
+      color: var(--on-surface);
+      text-decoration: none;
+      box-shadow: var(--focus-underline);
+    }
+
+    /* Queue & Summary Lists */
+    .queue-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+    }
+    .queue-item {
+      padding: var(--space-sm) 0;
+      border-bottom: 1px solid var(--outline-variant);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .queue-item--urgent {
+      border-left: var(--error-rule);
+      padding-left: var(--space-sm);
+    }
+    .summary-list {
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+    .summary-list li {
+      display: flex;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      padding: var(--space-sm) 0;
+      border-bottom: 1px solid var(--outline-variant);
+      font-size: 0.875rem;
+    }
+    .summary-list strong {
+      font-weight: 700;
+    }
+    .summary-list span {
+      text-align: right;
+      font-variant-numeric: tabular-nums;
+      color: var(--on-surface-variant);
+    }
+
+    /* Empty State */
+    .empty-state {
+      border-left: var(--inset-rule);
+      background: var(--surface-container-low);
+      padding: var(--space-lg);
+    }
+    .empty-state h3 {
+      margin: 0 0 var(--space-xs) 0;
+      font-weight: 800;
+    }
+    .empty-state p {
+      margin: 0 0 var(--space-md) 0;
+      color: var(--on-surface-variant);
+    }
+
+    /* Footer Sources Note */
+    .sources-footer {
+      border-top: 2px solid var(--outline-variant);
+      padding-top: var(--space-md);
+      margin-top: var(--space-lg);
+      font-size: 0.875rem;
+      color: var(--on-surface-variant);
+      max-width: 75ch;
+    }
+
+    @media (max-width: 900px) {
+      .workspace-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+
+    @media (max-width: 640px) {
+      .page-grid {
+        padding: var(--space-md);
+        gap: var(--space-md);
+      }
+      .workspace-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+      .toolbar {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page-grid">
+    <header>
+      <div class="index-header">
+        <span>REGULATION (EU) 2024/2847 · DUTY &amp; ACCOUNTABILITY AUDIT</span>
+        <span class="index-meta">Audit Date: 22 Dec 2026 · Full CRA Application: 11 Dec 2027</span>
+      </div>
+    </header>
+
+    <section class="title-block" aria-labelledby="page-title">
+      <h1 id="page-title">Cyber Resilience Act — Accountable Party Duty Questionnaire</h1>
+      <p>Select each accountable party under Regulation (EU) 2024/2847 to verify whether statutory obligations have been completed, answer dynamic follow-up questions triggered by your responses, and export a gap record.</p>
+    </section>
+
+    <section aria-labelledby="party-select-heading">
+      <div class="section-label-row">
+        <h2 id="party-select-heading" class="section-heading">1. Select an accountable party</h2>
+        <span id="overall-progress-label" class="status-tag">0 of 42 duties answered</span>
+      </div>
+      <div id="party-grid" class="party-grid" role="group" aria-label="Accountable parties under the Cyber Resilience Act"></div>
+    </section>
+
+    <section aria-labelledby="summary-heading" class="summary-strip-wrapper">
+      <h2 id="summary-heading" class="section-heading" style="margin-bottom: var(--space-sm);">2. Current compliance state for <span id="active-party-name-inline">Manufacturers</span></h2>
+      <div id="summary-strip" class="summary-strip"></div>
+    </section>
+
+    <section class="toolbar" aria-label="Questionnaire controls and export">
+      <div class="filter-group" role="group" aria-label="Filter duties">
+        <span class="filter-label">Show:</span>
+        <button type="button" class="filter-btn" id="filter-all" aria-pressed="true" onclick="setFilter('all')">All duties</button>
+        <button type="button" class="filter-btn" id="filter-unanswered" aria-pressed="false" onclick="setFilter('unanswered')">Unanswered</button>
+        <button type="button" class="filter-btn" id="filter-gaps" aria-pressed="false" onclick="setFilter('gaps')">Gaps &amp; partial</button>
+        <button type="button" class="filter-btn" id="filter-active" aria-pressed="false" onclick="setFilter('active')">Active now (2026)</button>
+      </div>
+      <div class="action-group">
+        <span id="save-feedback" class="inline-feedback" aria-live="polite"></span>
+        <button type="button" class="button" onclick="exportAuditReport('txt')">Export Audit Report (.txt)</button>
+        <button type="button" class="button button--secondary" onclick="exportAuditReport('csv')">Export CSV</button>
+        <button type="button" class="button button--secondary" id="reset-party-btn" onclick="resetCurrentParty(this)">Reset this party</button>
+      </div>
+    </section>
+
+    <main class="workspace-grid">
+      <div>
+        <div id="party-scope-callout" class="inset-callout"></div>
+        <div id="duty-list" class="duty-list"></div>
+      </div>
+
+      <aside class="side-column" aria-label="Audit overview and action queue">
+        <section class="side-section">
+          <h2>Follow-up &amp; Gap Queue</h2>
+          <div id="followup-queue"></div>
+        </section>
+
+        <section class="side-section">
+          <h2>All Accountable Parties</h2>
+          <table class="ruled-table">
+            <thead>
+              <tr>
+                <th>Party</th>
+                <th class="num">Done</th>
+                <th class="num">Gaps</th>
+              </tr>
+            </thead>
+            <tbody id="all-parties-tbody"></tbody>
+          </table>
+        </section>
+
+        <section class="side-section">
+          <h2>CRA Statutory Timeline</h2>
+          <ul class="summary-list">
+            <li><strong>10 Dec 2024</strong><span>Entry into force</span></li>
+            <li><strong>11 Jun 2026</strong><span>CAB notifications (Active)</span></li>
+            <li><strong>11 Sep 2026</strong><span>Art. 14 SRP reporting (Active)</span></li>
+            <li><strong>11 Dec 2027</strong><span>Full CRA &amp; Steward reporting</span></li>
+            <li><strong>11 Jun 2028</strong><span>Pre-CRA certificates sunset</span></li>
+          </ul>
+        </section>
+      </aside>
+    </main>
+
+    <footer class="sources-footer">
+      <strong>Sources:</strong> Grounded in Regulation (EU) 2024/2847 (Cyber Resilience Act), European Commission Guidance C(2026) 6013 on the application of Regulation (EU) 2024/2847, European Commission FAQs on CRA Implementation and Conformity Assessment, ENISA Single Reporting Platform (SRP) guidance, and CRA Standards Mapping. Dates reflect current compliance status as of 22 December 2026.
+    </footer>
+  </div>
+
+  <api-shim></api-shim>
+  <script>
+    const PARTIES = [
+      {
+        id: 'manufacturer',
+        name: `Manufacturers`,
+        shortRole: `Arts. 13, 14, 32, Annex I & II`,
+        scopeTitle: `Who is accountable as a Manufacturer?`,
+        scopeText: `Any natural or legal person who develops or manufactures products with digital elements (hardware, software, or integrated remote data processing solutions) and markets them under their own name or trademark—for payment, monetisation, or free of charge in a commercial activity. This includes manufacturers of monetised free and open-source software (FOSS), and any importer, distributor, or third party who rebrands or substantially modifies a product.`,
+        scopeExemptions: `Exemptions: Medical devices (Regs 2017/745 & 2017/746), motor vehicles (Reg 2019/2144), certified aviation products (Reg 2018/1139), marine equipment (Dir 2014/90/EU), identical replacement spare parts, and products exclusively for national security or defence.`,
+        duties: [
+          {
+            id: 'm1',
+            title: `Cybersecurity risk assessment & technical justification`,
+            citation: `Article 13(2)–(4), Annex VII`,
+            timing: `upcoming`,
+            timingLabel: `Applies 11 Dec 2027`,
+            question: `Did you conduct and document a cybersecurity risk assessment covering the product's intended purpose, reasonably foreseeable use, and reasonably foreseeable misuse?`,
+            hint: `Must identify which Annex I Part I essential product requirements apply and be updated throughout the support period.`,
+            allowNa: false,
+            followUps: [
+              {
+                id: `m1_f1`,
+                triggerOn: [`yes`, `partial`],
+                alert: false,
+                kicker: `Follow-up · Applicability & Documentation`,
+                prompt: `Did you record clear justifications in the technical documentation for any Annex I Part I requirement deemed inapplicable?`,
+                guidance: `Under Article 13(4) and Recital 55, if an essential requirement is incompatible with the product's nature or poses no relevant risk, the technical documentation must justify why—and any residual misuse risk must be addressed in user instructions.`,
+                choices: [`Yes, documented`, `Needs review`, `No justification recorded`]
+              },
+              {
+                id: `m1_f2`,
+                triggerOn: [`yes`, `partial`],
+                alert: false,
+                kicker: `Follow-up · Pre-CRA Design & Cross-Regulation`,
+                prompt: `Was this product designed before 11 Dec 2027, or is it also a High-Risk AI System or Machinery product?`,
+                guidance: `Commission Guidance §2.7 clarifies that pre-CRA designs placed on the market after 11 Dec 2027 do not need redesign if the risk assessment proves existing measures suffice. High-Risk AI systems must also assess data poisoning and adversarial attacks (Recital 51).`,
+                choices: [`New post-2027 design`, `Pre-CRA design assessed`, `High-Risk AI / Machinery checked`, `Not yet assessed`]
+              },
+              {
+                id: `m1_f3`,
+                triggerOn: [`no`],
+                alert: true,
+                kicker: `Action Required · Missing Baseline`,
+                prompt: `Have you selected a threat-modelling methodology matching the product's operational risk profile?`,
+                guidance: `FAQ 4.1.2 notes that critical-infrastructure products require modelling advanced threats, while private consumer products require proportionate threat modelling.`,
+                choices: [`Methodology selected`, `Not started`]
+              }
+            ]
+          },
+          {
+            id: 'm2',
+            title: `Secure-by-default & no known exploitable vulnerabilities`,
+            citation: `Article 13(1), Annex I Part I, Recital 64, Guidance §9.2.2`,
+            timing: `upcoming`,
+            timingLabel: `Applies 11 Dec 2027`,
+            question: `Are products placed on the market configured secure by default and free of known exploitable vulnerabilities?`,
+            hint: `Applies to each individual unit at placement on the market, including all available security patches at release.`,
+            allowNa: false,
+            followUps: [
+              {
+                id: `m2_f1`,
+                triggerOn: [`yes`, `partial`, `no`],
+                alert: false,
+                kicker: `Follow-up · Vulnerability Screening`,
+                prompt: `Did you verify the product against the European vulnerability database (NIS2 Art. 12(2)), public vulnerability databases, researcher reports, and internal tests?`,
+                guidance: `Guidance §9.2.2 treats a vulnerability as "known" when listed in prominent public databases, reported via coordinated disclosure, discovered internally, or prominently reported in reliable media.`,
+                choices: [`All sources screened`, `Partial screening`, `Not screened`]
+              },
+              {
+                id: `m2_f2`,
+                triggerOn: [`partial`, `no`],
+                alert: true,
+                kicker: `Follow-up · Pre-Release Triage & Tailor-Made Exceptions`,
+                prompt: `If an exploitable flaw exists or configuration deviates from secure-by-default, did you assess practical exploitability or obtain an explicit tailor-made B2B agreement?`,
+                guidance: `Deviation from essential requirements is only permitted for tailor-made products fitted for a particular business user with explicit mutual contractual agreement (Recital 64).`,
+                choices: [`Holding release until patched`, `Contractual tailor-made B2B agreement`, `Unresolved gap`]
+              }
+            ]
+          },
+          {
+            id: 'm3',
+            title: `Integrated remote data processing solutions`,
+            citation: `Article 3(2), Recitals 11–12, Guidance §7.3 & §8.1`,
+            timing: `upcoming`,
+            timingLabel: `Applies 11 Dec 2027`,
+            question: `Have you secured all remote data processing solutions (APIs, cloud backends, databases) developed by or for you whose absence would prevent the product from performing a function?`,
+            hint: `Select "Not Applicable" only if the product operates entirely locally without manufacturer-developed remote data processing.`,
+            allowNa: true,
+            followUps: [
+              {
+                id: `m3_f1`,
+                triggerOn: [`yes`, `partial`, `no`],
+                alert: false,
+                kicker: `Follow-up · External Back-End Dependencies`,
+                prompt: `Where the product interacts with external back-end services outside your responsibility, have you implemented product-level safeguards?`,
+                guidance: `Guidance §7.3 requires cryptographic authentication of remote commands, configuration integrity checks, security logging, and safe failure states if an external service goes offline.`,
+                choices: [`Safeguards implemented`, `In progress`, `Not implemented`]
+              }
+            ]
+          },
+          {
+            id: 'm4',
+            title: `Third-party component due diligence & upstream reporting`,
+            citation: `Article 13(5)–(6), Recitals 34–35, Guidance §9.2.1, FAQ 4.4`,
+            timing: `upcoming`,
+            timingLabel: `Applies 11 Dec 2027`,
+            question: `Did you perform risk-based due diligence on all integrated third-party hardware, software, and open-source components?`,
+            hint: `Covers both commercial components and FOSS components not placed on the market.`,
+            allowNa: true,
+            followUps: [
+              {
+                id: `m4_f1`,
+                triggerOn: [`yes`, `partial`],
+                alert: false,
+                kicker: `Follow-up · Due Diligence Depth`,
+                prompt: `Which due diligence checks were executed proportionate to component risk?`,
+                guidance: `Recital 34 & FAQ 4.4.2 list checking CE marking (where applicable), update history, European/public vulnerability databases, SBOM review, sandboxing, and fuzz/penetration testing.`,
+                choices: [`Multi-layer checks (DBs + testing + SBOM)`, `Basic database/CE check only`, `Not yet formalised`]
+              },
+              {
+                id: `m4_f2`,
+                triggerOn: [`yes`, `partial`, `no`],
+                alert: false,
+                kicker: `Follow-up · Upstream Reporting & Patch Sharing (Art. 13(6))`,
+                prompt: `When you find a vulnerability in an integrated component, do you report it upstream and share any developed security fix in a machine-readable, licence-compatible format?`,
+                guidance: `Guidance §9.2.1: Report only flaws in the integrated component itself (unless maintainer already knows or component is unmaintained); share fixes under a compatible licence (e.g., matching the FOSS licence).`,
+                choices: [`Yes, upstream workflow active`, `Reporting only (no patch sharing)`, `No upstream workflow`]
+              },
+              {
+                id: `m4_f3`,
+                triggerOn: [`yes`, `partial`, `no`],
+                alert: false,
+                kicker: `Follow-up · End-of-Support Components`,
+                prompt: `What happens if an integrated component's support period expires while your product is still within its support period?`,
+                guidance: `FAQ 4.3.7: You remain legally responsible for remediating the vulnerability—by mitigating, swapping out the component, or developing a patch autonomously.`,
+                choices: [`Autonomous patch / swap plan ready`, `No plan for legacy components`]
+              }
+            ]
+          },
+          {
+            id: 'm5',
+            title: `Support period determination & purchase disclosure`,
+            citation: `Article 3(20), Article 13(8) & (19), Recitals 59–62`,
+            timing: `upcoming`,
+            timingLabel: `Applies 11 Dec 2027`,
+            question: `Have you set a support period reflecting expected product lifetime (minimum 5 years unless justified shorter) and clearly specified its end date (month and year) at purchase?`,
+            hint: `End date must be accessible at purchase—on the product, packaging, or by digital means—and justification data must be kept for MSAs.`,
+            allowNa: false,
+            followUps: [
+              {
+                id: `m5_f1`,
+                triggerOn: [`yes`, `partial`],
+                alert: false,
+                kicker: `Follow-up · Short Support Period Justification`,
+                prompt: `If the declared support period is under 5 years, is the shorter expected use time strictly justified by the product's nature?`,
+                guidance: `Recital 60 gives examples such as a pandemic contact-tracing app or subscription software that becomes unusable once the subscription expires.`,
+                choices: [`5+ years declared`, `Under 5 years — justified & documented`, `Under 5 years — needs justification`]
+              },
+              {
+                id: `m5_f2`,
+                triggerOn: [`yes`, `partial`, `no`],
+                alert: false,
+                kicker: `Follow-up · End-of-Support User Notification`,
+                prompt: `Where technically feasible, does the product display a notification to users when it reaches the end of its support period?`,
+                guidance: `Article 13(19) and Recital 56 require notifying users via the UI or similar technical means without degrading the user experience.`,
+                choices: [`UI notification built`, `Not technically feasible`, `Not implemented`]
+              }
+            ]
+          },
+          {
+            id: 'm6',
+            title: `Vulnerability handling, SBOM, CVD policy & free updates`,
+            citation: `Article 13(8)–(10), (24)–(25), Annex I Part II, Recitals 56–57, 76–77`,
+            timing: `upcoming`,
+            timingLabel: `Applies 11 Dec 2027`,
+            question: `Have you established Annex I Part II vulnerability handling processes—including an SBOM, a Coordinated Vulnerability Disclosure (CVD) policy, and free security updates?`,
+            hint: `SBOMs need not be made public, but must be generated to track component risks and provided to MSAs on request for ADCO dependency assessments.`,
+            allowNa: false,
+            followUps: [
+              {
+                id: `m6_f1`,
+                triggerOn: [`yes`, `partial`],
+                alert: false,
+                kicker: `Follow-up · Update Delivery & Separation`,
+                prompt: `Are security updates delivered separately from functionality updates (where technically feasible) and set to automatic download/install with opt-out for consumer products?`,
+                guidance: `Recital 56 exempts components and professional/industrial ICT products where automatic updates would disrupt operations, though prompt notification remains mandatory.`,
+                choices: [`Separated + auto-update/opt-out ready`, `Professional/industrial exemption applies`, `Bundled or manual only`]
+              },
+              {
+                id: `m6_f2`,
+                triggerOn: [`yes`, `partial`],
+                alert: false,
+                kicker: `Follow-up · Multi-Version Software Patching`,
+                prompt: `If you patch only the latest substantially modified software version, can users of prior versions upgrade free of charge without extra hardware or software costs?`,
+                guidance: `Article 13(10) and Guidance §4.3 allow patching only the latest version only if users get it free without needing hardware upgrades (e.g., incompatible smartphones must still get patches on the latest compatible OS).`,
+                choices: [`Yes, free upgrade with no hardware cost`, `Patching all supported branches`, `Needs policy alignment`]
+              }
+            ]
+          },
+          {
+            id: 'm7',
+            title: `Conformity assessment & product classification`,
+            citation: `Article 13(12), Article 32, Annex VIII, Guidance §6.2`,
+            timing: `upcoming`,
+            timingLabel: `Applies 11 Dec 2027`,
+            question: `Have you identified your product's risk class (Default, Important Class I, Important Class II, or Critical) and completed or scheduled the matching conformity assessment procedure?`,
+            hint: `Options: Module A (internal control), Module B+C (EU-type examination), Module H (full quality assurance), or European cybersecurity certification.`,
+            allowNa: false,
+            followUps: [
+              {
+                id: `m7_f1`,
+                triggerOn: [`yes`, `partial`, `no`],
+                alert: false,
+                kicker: `Follow-up · Classification Track`,
+                prompt: `Which conformity assessment track applies to the product's core functionality?`,
+                guidance: `Class I allows self-assessment (Module A) ONLY if harmonised standards/common specs/EUCC ≥ substantial cover all core risks; Class II requires third-party assessment (B+C, H, or certification) unless FOSS with public technical documentation.`,
+                choices: [`Default (Module A)`, `Important Class I (Standard + Mod A, or 3rd-party)`, `Important Class II (Mandatory 3rd-party / FOSS public docs)`, `Critical (Certification check)`]
+              },
+              {
+                id: `m7_f2`,
+                triggerOn: [`yes`, `partial`],
+                alert: false,
+                kicker: `Follow-up · Legacy Certificates & SME Form`,
+                prompt: `If relying on an existing RED (2022/30) certificate or SME status, have you checked the 11 June 2028 sunset and simplified documentation rules?`,
+                guidance: `Guidance §9.3.2: Pre-existing EU type-examination certificates expire for CRA purposes no later than 11 June 2028 and do not cover CRA risks outside their scope. Micro/small enterprises may use the simplified technical documentation form (Recital 93).`,
+                choices: [`Verified (or not relying on legacy cert)`, `Legacy RED cert ends Jun 2028 — gaps mapped`, `Not yet checked`]
+              }
+            ]
+          },
+          {
+            id: 'm8',
+            title: `CE marking, EU Declaration of Conformity & user instructions`,
+            citation: `Article 13(18) & (20), Annex II, Recitals 63, 88–89`,
+            timing: `upcoming`,
+            timingLabel: `Applies 11 Dec 2027`,
+            question: `Have you prepared the EU Declaration of Conformity, CE marking, product identification, single point of contact, and Annex II user instructions?`,
+            hint: `Instructions and DoC must remain accessible to users and MSAs for at least 10 years after market placement or for the support period, whichever is longer.`,
+            allowNa: false,
+            followUps: [
+              {
+                id: `m8_f1`,
+                triggerOn: [`yes`, `partial`],
+                alert: false,
+                kicker: `Follow-up · Single Point of Contact`,
+                prompt: `Does your single point of contact allow users to choose non-automated communication (phone, email, or contact form) rather than automated chatbots alone?`,
+                guidance: `Recital 63 explicitly prohibits relying exclusively on automated tools for the vulnerability reporting single point of contact.`,
+                choices: [`Human-accessible channels active`, `Automated only — needs update`]
+              }
+            ]
+          },
+          {
+            id: 'm9',
+            title: `Mandatory reporting via ENISA Single Reporting Platform (SRP)`,
+            citation: `Article 14(1)–(4), Article 16, Article 69(3)`,
+            timing: `active`,
+            timingLabel: `ACTIVE NOW · Since 11 Sep 2026`,
+            question: `Are you operational on ENISA's Single Reporting Platform to simultaneously notify your designated CSIRT coordinator and ENISA of actively exploited vulnerabilities and severe incidents?`,
+            hint: `Legally enforceable since 11 September 2026—including for products placed on the market BEFORE 11 December 2027 (Guidance §9.1).`,
+            allowNa: false,
+            followUps: [
+              {
+                id: `m9_f1`,
+                triggerOn: [`yes`, `partial`, `no`],
+                alert: true,
+                kicker: `Active Deadline Check · 24h / 72h / Final Reports`,
+                prompt: `Can your security team meet all mandatory SRP reporting windows once becoming aware of an actively exploited vulnerability or severe incident?`,
+                guidance: `Deadlines: 24h early warning; 72h full notification; final report ≤14 days after fix available (vulnerabilities) or within 1 month of 72h notice (severe incidents). Must also cover pre-Dec 2027 legacy products in scope.`,
+                choices: [`All 3 windows & pre-2027 products covered`, `24h/72h workflow partial`, `Not ready — immediate active gap`]
+              },
+              {
+                id: `m9_f2`,
+                triggerOn: [`yes`, `partial`],
+                alert: false,
+                kicker: `Follow-up · User Notification & Sensitivity`,
+                prompt: `Do you inform impacted users of severe incidents and mitigations, and mark information sensitivity when submitting SRP notices?`,
+                guidance: `Recitals 67, 70–71: Users must be alerted to severe incidents and corrective steps; sensitivity markings inform CSIRTs if exceptional cybersecurity-related dissemination delays apply.`,
+                choices: [`Yes, user alert & sensitivity workflow ready`, `Partial — needs user notice template`]
+              }
+            ]
+          },
+          {
+            id: 'm10',
+            title: `Corrective actions, MSA cooperation & cessation notice`,
+            citation: `Article 13(21)–(23), Article 23, Article 57`,
+            timing: `upcoming`,
+            timingLabel: `Applies 11 Dec 2027`,
+            question: `Do you have processes to immediately correct, withdraw, or recall non-compliant products, retain 10-year supply-chain operator records, and notify MSAs/users before ceasing operations?`,
+            hint: `Upon reasoned MSA request, conformity documentation must be supplied in an easily understood language.`,
+            allowNa: false,
+            followUps: [
+              {
+                id: `m10_f1`,
+                triggerOn: [`yes`, `partial`],
+                alert: false,
+                kicker: `Follow-up · Traceability & Cessation Playbook`,
+                prompt: `Are upstream supplier and downstream economic operator records archived for 10 years, with a pre-cessation notification plan?`,
+                guidance: `Article 13(23) requires informing relevant MSAs and users before cessation of operations takes effect.`,
+                choices: [`10-year logs & cessation plan ready`, `Traceability ready only`]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        id: 'oss_steward',
+        name: `Open-Source Software Stewards`,
+        shortRole: `Article 24 · Light-touch regime`,
+        scopeTitle: `Who is accountable as an Open-Source Software Steward?`,
+        scopeText: `A legal person (other than a manufacturer)—such as an open-source foundation or not-for-profit host—that systematically provides sustained support for the development of specific FOSS products intended for commercial activities and ensures their viability (Art. 3(14)). Individual code contributors without primary release/governance control are NOT subject to the CRA (Recital 18, Guidance §3.1).`,
+        scopeExemptions: `Key protections: Open-source stewards are NOT subject to administrative fines for CRA infringements (Art. 64(10), Recital 120) and are NOT permitted to affix the CE marking (Recital 19).`,
+        duties: [
+          {
+            id: 's1',
+            title: `Verify Steward vs. Manufacturer classification`,
+            citation: `Article 3(14), Recitals 18–19, Guidance §3.3.1`,
+            timing: `upcoming`,
+            timingLabel: `Applies 11 Dec 2027`,
+            question: `Have you verified which FOSS projects fall under your Steward role (sustained support + intended for commercial integration) versus outside scope or commercial Manufacturer status?`,
+            hint: `A project must have openly shared source code AND a FOSS licence granting full access, use, modification, and redistribution rights (Art. 3(48), Guidance ¶44).`,
+            allowNa: false,
+            followUps: [
+              {
+                id: `s1_f1`,
+                triggerOn: [`yes`, `partial`, `no`],
+                alert: false,
+                kicker: `Follow-up · Monetisation & CE Marking Boundary`,
+                prompt: `Do you directly monetise any version of the software (beyond a not-for-profit reinvesting all post-cost earnings), and have you prohibited affixing CE marking as a Steward?`,
+                guidance: `Guidance §3.3.1 ¶76: An entity publishing both a free community version and a monetised version is a Steward for the community version and a full Manufacturer for the monetised version.`,
+                choices: [`Pure Steward (no monetisation, no CE mark)`, `Dual model (Manufacturer for paid edition)`, `Ceasing support / status unclear`]
+              }
+            ]
+          },
+          {
+            id: 's2',
+            title: `Document verifiable cybersecurity policy`,
+            citation: `Article 24(1)`,
+            timing: `upcoming`,
+            timingLabel: `Applies 11 Dec 2027`,
+            question: `Have you put in place and documented in a verifiable manner a cybersecurity policy fostering secure development, effective vulnerability handling, and community sharing?`,
+            hint: `Must also foster voluntary vulnerability reporting (Art. 15) and reflect your legal and organisational arrangements.`,
+            allowNa: false,
+            followUps: [
+              {
+                id: `s2_f1`,
+                triggerOn: [`yes`, `partial`],
+                alert: false,
+                kicker: `Follow-up · Policy Coverage`,
+                prompt: `Does the policy explicitly cover documenting, addressing, and remediating vulnerabilities as well as sharing discovered flaw details within the open-source community?`,
+                guidance: `Article 24(1) requires all three elements (documenting, addressing, remediating) plus community information-sharing.`,
+                choices: [`Covers all elements & published`, `Drafting / missing community sharing`]
+              }
+            ]
+          },
+          {
+            id: 's3',
+            title: `Cooperate with Market Surveillance Authorities`,
+            citation: `Article 24(2)`,
+            timing: `upcoming`,
+            timingLabel: `Applies 11 Dec 2027`,
+            question: `Are you prepared to cooperate with Market Surveillance Authorities upon request to mitigate FOSS cybersecurity risks and supply your cybersecurity policy documentation?`,
+            hint: `Must be provided in paper or electronic form in a language easily understood by the requesting authority.`,
+            allowNa: false,
+            followUps: [
+              {
+                id: `s3_f1`,
+                triggerOn: [`no`, `partial`],
+                alert: false,
+                kicker: `Follow-up · Authority Contact`,
+                prompt: `Have you designated a security contact or foundation officer to handle reasoned MSA requests?`,
+                guidance: `Designating a published security contact prevents missed regulatory requests.`,
+                choices: [`Contact designated`, `Not yet designated`]
+              }
+            ]
+          },
+          {
+            id: 's4',
+            title: `Support-tier SRP reporting readiness`,
+            citation: `Article 24(3), Article 71(2), Guidance §3.3.1 ¶79–84`,
+            timing: `upcoming`,
+            timingLabel: `Applies 11 Dec 2027`,
+            question: `Have you mapped your exact sustained-support tier to prepare the applicable Article 14 reporting workflows via ENISA's Single Reporting Platform by 11 December 2027?`,
+            hint: `Unlike manufacturers (11 Sep 2026), OSS steward reporting obligations under Art. 24(3) begin on 11 December 2027 (Art. 71(2), Doc 10).`,
+            allowNa: false,
+            followUps: [
+              {
+                id: `s4_f1`,
+                triggerOn: [`yes`, `partial`, `no`],
+                alert: false,
+                kicker: `Follow-up · Support Tier Branching (Guidance §3.3.1)`,
+                prompt: `Which type of sustained support do you provide to the FOSS project?`,
+                guidance: `Non-technical only (branding/events/donations) = NO mandatory Art. 14 reporting (share with maintainers). IT infrastructure hosting (repos/signing keys) = MUST report severe infrastructure incidents (Art. 14(3)) & inform users (Art. 14(8)). Engineering resources/code work = MUST also report actively exploited vulnerabilities (Art. 14(1)) and notify direct users.`,
+                choices: [`Non-technical support only`, `IT infrastructure hosting`, `Engineering & release resources`]
+              },
+              {
+                id: `s4_f2`,
+                triggerOn: [`yes`, `partial`],
+                alert: false,
+                kicker: `Follow-up · Cessation of Support`,
+                prompt: `If you stop providing sustained support for a FOSS project, do you have a procedure to clearly communicate your change in steward status?`,
+                guidance: `Guidance §3.3.1 ¶83 encourages clear public notice when an entity ceases sustained support and exits steward obligations.`,
+                choices: [`Exit communication rule in place`, `No formal notice rule`]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        id: 'importer',
+        name: `Importers`,
+        shortRole: `Articles 20, 21, 23`,
+        scopeTitle: `Who is accountable as an Importer?`,
+        scopeText: `Any natural or legal person established in the Union who places on the EU market a product with digital elements bearing the name or trademark of a natural or legal person established outside the Union (Art. 3(16)).`,
+        scopeExemptions: `Escalation rule: Under Article 21, an importer who places a product on the market under its own name/trademark or carries out a substantial modification is deemed a Manufacturer and must complete all Manufacturer duties.`,
+        duties: [
+          {
+            id: 'i1',
+            title: `Importer identity & EU contact details`,
+            citation: `Article 20(4)`,
+            timing: `upcoming`,
+            timingLabel: `Applies 11 Dec 2027`,
+            question: `Do you indicate your name, registered trade name/trademark, postal address, email/digital contact, and (where applicable) website on the product, packaging, or accompanying document?`,
+            hint: `Contact details must be in a language easily understood by users and Market Surveillance Authorities.`,
+            allowNa: false,
+            followUps: [
+              {
+                id: `i1_f1`,
+                triggerOn: [`partial`, `no`],
+                alert: true,
+                kicker: `Follow-up · Labelling Gap`,
+                prompt: `Are labelling templates updated for all non-EU sourced shipments entering the Union market after 11 Dec 2027?`,
+                guidance: `Missing importer contact markings prevent market placement compliance.`,
+                choices: [`Packaging update scheduled`, `Not started`]
+              }
+            ]
+          },
+          {
+            id: 'i2',
+            title: `Retain EU Declaration of Conformity & ensure documentation access`,
+            citation: `Article 20(6)–(7)`,
+            timing: `upcoming`,
+            timingLabel: `Applies 11 Dec 2027`,
+            question: `Do you hold a copy of the EU Declaration of Conformity for at least 10 years (or the support period, whichever is longer) and ensure technical documentation can be supplied to MSAs on request?`,
+            hint: `Upon a reasoned request from an MSA, conformity documentation must be provided in paper or electronic form in an easily understood language.`,
+            allowNa: false,
+            followUps: [
+              {
+                id: `i2_f1`,
+                triggerOn: [`yes`, `partial`],
+                alert: false,
+                kicker: `Follow-up · Non-EU Manufacturer Agreement`,
+                prompt: `Do your supplier contracts guarantee the non-EU manufacturer will transmit full Annex VII technical documentation promptly upon an MSA request?`,
+                guidance: `Importers must be able to make technical documentation available even when housed by the third-country manufacturer.`,
+                choices: [`Contractual SLA in place`, `DoC held only — no tech-file SLA`]
+              }
+            ]
+          },
+          {
+            id: 'i3',
+            title: `Vulnerability escalation & non-technical risk reporting`,
+            citation: `Article 20(3) & (5)`,
+            timing: `upcoming`,
+            timingLabel: `Applies 11 Dec 2027`,
+            question: `Do you inform the manufacturer without undue delay upon learning of a vulnerability, and notify MSAs if a product poses a significant cybersecurity risk (including non-technical risk factors)?`,
+            hint: `Non-technical risk factors (Art. 20(3), Recital 58) include risks tied to third-country jurisdiction, corporate ownership, or state control.`,
+            allowNa: false,
+            followUps: [
+              {
+                id: `i3_f1`,
+                triggerOn: [`yes`, `partial`, `no`],
+                alert: false,
+                kicker: `Follow-up · Supply-Chain Risk Screening`,
+                prompt: `Do you screen non-EU manufacturers against Union-level coordinated security risk assessments (NIS2 Art. 22) for non-technical risk factors?`,
+                guidance: `If an importer has reason to believe a product poses a significant cybersecurity risk due to non-technical risk factors, it must inform MSAs under Article 20(3).`,
+                choices: [`Screening active`, `Technical checks only`, `No screening`]
+              }
+            ]
+          },
+          {
+            id: 'i4',
+            title: `Corrective measures, withdrawal & recall`,
+            citation: `Article 20(5)`,
+            timing: `upcoming`,
+            timingLabel: `Applies 11 Dec 2027`,
+            question: `Where you know or have reason to believe an imported product is non-compliant, do you immediately take corrective measures, withdraw, or recall it and inform MSAs?`,
+            hint: `MSA notification must cover all Member States where you made the product available, detailing non-compliance and corrective actions.`,
+            allowNa: false,
+            followUps: [
+              {
+                id: `i4_f1`,
+                triggerOn: [`no`, `partial`],
+                alert: true,
+                kicker: `Follow-up · Recall Execution`,
+                prompt: `Do you maintain Member State MSA contact lists and a cross-border recall procedure?`,
+                guidance: `Immediate corrective action is mandatory once non-conformity is known or suspected.`,
+                choices: [`Procedure in draft`, `No procedure`]
+              }
+            ]
+          },
+          {
+            id: 'i5',
+            title: `Rebranding or substantial modification escalation check`,
+            citation: `Article 21`,
+            timing: `upcoming`,
+            timingLabel: `Applies 11 Dec 2027`,
+            question: `Have you verified that you do NOT market imported products under your own name/trademark and do NOT perform any substantial modification?`,
+            hint: `Answer "No" if you rebrand or substantially modify any imported product.`,
+            allowNa: false,
+            followUps: [
+              {
+                id: `i5_f1`,
+                triggerOn: [`no`, `partial`],
+                alert: true,
+                kicker: `Role Escalation · Manufacturer Duties Triggered`,
+                prompt: `Because you rebrand or substantially modify the product, have you assumed full Manufacturer obligations under Articles 13 and 14?`,
+                guidance: `Article 21 legally treats rebranding or substantially modifying importers as Manufacturers—including SRP reporting (active now since 11 Sep 2026), risk assessment, conformity assessment, and CE marking.`,
+                choices: [`Completed Manufacturer questionnaire too`, `Not yet transitioned`]
+              }
+            ]
+          },
+          {
+            id: 'i6',
+            title: `10-year supply-chain operator traceability`,
+            citation: `Article 23`,
+            timing: `upcoming`,
+            timingLabel: `Applies 11 Dec 2027`,
+            question: `Can you identify to MSAs on request any economic operator who supplied you and any economic operator to whom you supplied the product, for 10 years?`,
+            hint: `Retention runs for 10 years after being supplied and 10 years after supplying the product.`,
+            allowNa: false,
+            followUps: [
+              {
+                id: `i6_f1`,
+                triggerOn: [`yes`, `partial`],
+                alert: false,
+                kicker: `Follow-up · Archive Retention`,
+                prompt: `Are transaction and distributor logs configured for at least a 10-year retention window?`,
+                guidance: `Standard ERP retention periods (often 5–7 years) may need extension to 10 years.`,
+                choices: [`10-year retention verified`, `Extending archive policy`]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        id: 'distributor',
+        name: `Distributors & Marketplaces`,
+        shortRole: `Articles 3(17), 21, 23 · Recitals 20, 78`,
+        scopeTitle: `Who is accountable as a Distributor or Online Marketplace?`,
+        scopeText: `A natural or legal person in the supply chain (other than the manufacturer or importer) that makes a product with digital elements available on the Union market without affecting its properties (Art. 3(17)). Providers of online marketplaces or open repositories become Distributors if they make products available in the course of a commercial activity (Recitals 20, 78).`,
+        scopeExemptions: `Intermediation boundary: Pure online marketplace intermediaries (Reg 2023/988 Art. 3(14)) and non-commercial open-source package hosts are not economic operators—but marketplaces should strive to cooperate with MSAs (Recital 78), and own-branded sales make them Manufacturers.`,
+        duties: [
+          {
+            id: 'd1',
+            title: `Verify commercial distribution vs. intermediation role`,
+            citation: `Article 3(17), Recitals 20 & 78`,
+            timing: `upcoming`,
+            timingLabel: `Applies 11 Dec 2027`,
+            question: `Have you mapped each sales or software-hosting channel to determine where you act as a commercial Distributor versus an intermediary or open repository host?`,
+            hint: `A single platform can hold multiple roles simultaneously depending on each product transaction (Recital 78).`,
+            allowNa: false,
+            followUps: [
+              {
+                id: `d1_f1`,
+                triggerOn: [`yes`, `partial`, `no`],
+                alert: false,
+                kicker: `Follow-up · Online Marketplace & Repository Classification`,
+                prompt: `Which role best describes your platform or distribution model?`,
+                guidance: `Recital 78: Pure intermediation = non-operator (cooperate with MSAs). Reselling third-party products = Distributor. Selling own-brand products = Manufacturer. Fulfilment service providers are assessed case by case.`,
+                choices: [`Third-party Distributor only`, `Online Marketplace (mixed roles)`, `Open repository (non-commercial hosting)`]
+              }
+            ]
+          },
+          {
+            id: 'd2',
+            title: `Preserve product properties & avoid unassessed rebranding`,
+            citation: `Article 3(17), Article 21`,
+            timing: `upcoming`,
+            timingLabel: `Applies 11 Dec 2027`,
+            question: `Do you ensure distributed products remain unaltered in cybersecurity properties, without placing your own name/trademark or carrying out a substantial modification?`,
+            hint: `Bundling, pre-loading software, or rebranding can cross into substantial modification or Manufacturer status.`,
+            allowNa: false,
+            followUps: [
+              {
+                id: `d2_f1`,
+                triggerOn: [`no`, `partial`],
+                alert: true,
+                kicker: `Role Escalation · Article 21 Triggered`,
+                prompt: `If you rebrand or substantially modify products you distribute, have you implemented full Manufacturer duties (Articles 13 & 14)?`,
+                guidance: `Under Article 21, rebranding or substantially modifying converts a distributor into a Manufacturer.`,
+                choices: [`Transitioned to Manufacturer duties`, `Not yet compliant`]
+              }
+            ]
+          },
+          {
+            id: 'd3',
+            title: `10-year supply-chain traceability records`,
+            citation: `Article 23`,
+            timing: `upcoming`,
+            timingLabel: `Applies 11 Dec 2027`,
+            question: `Can you identify to MSAs on request who supplied you and any economic operators to whom you supplied the product, for 10 years?`,
+            hint: `Applies to B2B economic operator transfers (where available for downstream operators).`,
+            allowNa: false,
+            followUps: [
+              {
+                id: `d3_f1`,
+                triggerOn: [`yes`, `partial`],
+                alert: false,
+                kicker: `Follow-up · Retrieval Readiness`,
+                prompt: `Can supplier and commercial buyer records be exported per product model/batch upon MSA request?`,
+                guidance: `Fast traceability limits disruption during targeted market surveillance actions.`,
+                choices: [`Batch/model lookup ready`, `Manual retrieval only`]
+              }
+            ]
+          },
+          {
+            id: 'd4',
+            title: `Cooperation with Market Surveillance Authorities`,
+            citation: `Recital 78, Recital 107, Article 57`,
+            timing: `upcoming`,
+            timingLabel: `Applies 11 Dec 2027`,
+            question: `Do you have a process to cooperate with Market Surveillance Authorities—including executing withdrawals or recalls if a product poses a significant cybersecurity risk?`,
+            hint: `Online marketplaces should also cooperate with MSAs to help ensure products sold through their platforms comply with the CRA (Recital 78).`,
+            allowNa: false,
+            followUps: [
+              {
+                id: `d4_f1`,
+                triggerOn: [`yes`, `partial`],
+                alert: false,
+                kicker: `Follow-up · Marketplace Takedown & Recall Channel`,
+                prompt: `Have you established a direct contact channel for national MSAs to report non-compliant listings or trigger rapid recalls?`,
+                guidance: `Cooperation enables swift removal of unsafe or non-compliant digital products.`,
+                choices: [`MSA contact channel active`, `Using general support queue`]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        id: 'modifier',
+        name: `Substantial Modifiers`,
+        shortRole: `Articles 21, 22, 69(2) · Guidance §4`,
+        scopeTitle: `Who is accountable as a Substantial Modifier?`,
+        scopeText: `Any natural or legal person (other than the original manufacturer, importer, or distributor) who carries out a substantial modification of a product with digital elements after its placing on the market and makes that modified product available on the market (Art. 22).`,
+        scopeExemptions: `Not a substantial modification: Pure security updates reducing risk without changing intended purpose, minor UI/language enhancements, and physical repair, maintenance, or refurbishment that do not alter intended purpose or risk level (Recitals 39, 42).`,
+        duties: [
+          {
+            id: 'sm1',
+            title: `Substantial modification & legacy-cutoff test`,
+            citation: `Article 3(30), Article 69(2), Recitals 38–42, Guidance §4.3`,
+            timing: `upcoming`,
+            timingLabel: `Applies 11 Dec 2027`,
+            question: `Have you assessed whether your physical or software change alters the intended purpose or increases/changes cybersecurity risks outside the original risk assessment?`,
+            hint: `Adding features that expand the attack surface generally constitutes a substantial modification, even if bundled with a security patch (Recital 39).`,
+            allowNa: false,
+            followUps: [
+              {
+                id: `sm1_f1`,
+                triggerOn: [`yes`, `partial`, `no`],
+                alert: false,
+                kicker: `Follow-up · Modification Classification`,
+                prompt: `Does the change fall outside routine repair/maintenance or pure risk-reducing patches, or modify a pre-11 Dec 2027 product after that date?`,
+                guidance: `Article 69(2) & FAQ 1.4: Pre-11 Dec 2027 products become subject to the CRA if subjected to a substantial modification on or after 11 Dec 2027.`,
+                choices: [`Confirmed substantial modification`, `Legacy pre-2027 product modified post-2027`, `Routine repair / security patch only`]
+              }
+            ]
+          },
+          {
+            id: 'sm2',
+            title: `Assume Manufacturer duties for affected scope`,
+            citation: `Article 22(2)`,
+            timing: `upcoming`,
+            timingLabel: `Applies 11 Dec 2027`,
+            question: `Have you complied with Articles 13 and 14 for the modified part—or for the ENTIRE product if the modification impacts whole-product cybersecurity?`,
+            hint: `Scope determination depends on whether the modification can affect cybersecurity beyond the isolated component.`,
+            allowNa: false,
+            followUps: [
+              {
+                id: `sm2_f1`,
+                triggerOn: [`yes`, `partial`, `no`],
+                alert: false,
+                kicker: `Follow-up · Scope Boundary Assessment`,
+                prompt: `Did your risk assessment document whether the modification affects only the modified module or the product as a whole?`,
+                guidance: `Without documented boundary proof, MSAs may treat whole-product cybersecurity as affected.`,
+                choices: [`Isolated part justified`, `Whole product covered`, `Not yet assessed`]
+              }
+            ]
+          },
+          {
+            id: 'sm3',
+            title: `New conformity assessment & Notified Body notice`,
+            citation: `Recital 41, FAQ 4.1.8`,
+            timing: `upcoming`,
+            timingLabel: `Applies 11 Dec 2027`,
+            question: `Have you verified compliance, updated technical documentation across product versions, and performed a new conformity assessment (notifying any third-party CAB) before market release?`,
+            hint: `Where third-party conformity assessment applies, changes leading to a substantial modification must be notified to the third party (Recital 41).`,
+            allowNa: false,
+            followUps: [
+              {
+                id: `sm3_f1`,
+                triggerOn: [`yes`, `partial`],
+                alert: false,
+                kicker: `Follow-up · Version Documentation`,
+                prompt: `Does your technical documentation clearly distinguish the modified version and its new conformity assessment from the original version?`,
+                guidance: `FAQ 4.1.8 requires technical documentation to reflect all re-designs, changes made, version identifiers, and re-assessments.`,
+                choices: [`Versioned docs & new DoC ready`, `Needs version tracking`]
+              }
+            ]
+          },
+          {
+            id: 'sm4',
+            title: `SRP reporting & 10-year traceability for modified product`,
+            citation: `Article 14, Article 22(2), Article 23`,
+            timing: `active`,
+            timingLabel: `Art. 14 Active (In-Scope) · Full 11 Dec 2027`,
+            question: `Have you established ENISA Single Reporting Platform readiness (24h/72h/final deadlines) and 10-year supply-chain traceability for the modified product?`,
+            hint: `As a statutory Manufacturer for the modified scope, Article 14 incident and exploited-vulnerability reporting applies.`,
+            allowNa: false,
+            followUps: [
+              {
+                id: `sm4_f1`,
+                triggerOn: [`no`, `partial`],
+                alert: true,
+                kicker: `Follow-up · Reporting Readiness`,
+                prompt: `Have you onboarded onto ENISA's Single Reporting Platform and linked your CVD contact point to the modified product?`,
+                guidance: `Active SRP readiness is required for in-scope products since 11 September 2026.`,
+                choices: [`SRP onboarding underway`, `Not started`]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        id: 'auth_rep',
+        name: `Authorised Representatives`,
+        shortRole: `Article 3(15), Article 23, Annex VIII`,
+        scopeTitle: `Who is accountable as an Authorised Representative?`,
+        scopeText: `Any natural or legal person established within the European Union who has received a written mandate from a manufacturer to act on its behalf in relation to specified tasks under the CRA (Art. 3(15)).`,
+        scopeExemptions: `Mandate boundary: Duties are governed by the written mandate (such as conformity declaration retention under Annex VIII Part III point 4) plus general economic-operator traceability under Article 23.`,
+        duties: [
+          {
+            id: 'ar1',
+            title: `Hold valid written mandate within the Union`,
+            citation: `Article 3(15)`,
+            timing: `upcoming`,
+            timingLabel: `Applies 11 Dec 2027`,
+            question: `Do you hold a signed written mandate from the manufacturer clearly specifying which CRA tasks you are authorised to perform on its behalf?`,
+            hint: `Must be established inside the European Union.`,
+            allowNa: false,
+            followUps: [
+              {
+                id: `ar1_f1`,
+                triggerOn: [`yes`, `partial`],
+                alert: false,
+                kicker: `Follow-up · Mandate Verification`,
+                prompt: `Does the mandate explicitly cover CRA compliance tasks (separate from older directives) and confirm your EU establishment details?`,
+                guidance: `Legacy mandates for other directives (e.g., RED or Machinery) should be updated to reference Regulation (EU) 2024/2847.`,
+                choices: [`Updated for CRA`, `Needs CRA addendum`]
+              }
+            ]
+          },
+          {
+            id: 'ar2',
+            title: `Maintain EU Declaration of Conformity & mandated records`,
+            citation: `Annex VIII Part III point 4`,
+            timing: `upcoming`,
+            timingLabel: `Applies 11 Dec 2027`,
+            question: `For tasks entrusted under your mandate (such as Module C obligations), do you keep the written EU Declaration of Conformity at national authorities' disposal for 10 years or the support period?`,
+            hint: `Must be kept for whichever period is longer and supplied promptly upon authority request.`,
+            allowNa: true,
+            followUps: [
+              {
+                id: `ar2_f1`,
+                triggerOn: [`yes`, `partial`],
+                alert: false,
+                kicker: `Follow-up · Support Period Alignment`,
+                prompt: `Are your retention schedules indexed to each product model's declared support period if that exceeds 10 years?`,
+                guidance: `Industrial products often carry support periods longer than 10 years (Recital 60), extending the retention duty.`,
+                choices: [`Indexed to support period`, `Fixed 10-year archive only`]
+              }
+            ]
+          },
+          {
+            id: 'ar3',
+            title: `10-year economic operator identification`,
+            citation: `Article 3(12), Article 23`,
+            timing: `upcoming`,
+            timingLabel: `Applies 11 Dec 2027`,
+            question: `As an economic operator under Article 3(12), can you identify supplying and supplied economic operators to MSAs on request for 10 years?`,
+            hint: `Applies whenever you handle or facilitate supply-chain records within your mandated role.`,
+            allowNa: true,
+            followUps: [
+              {
+                id: `ar3_f1`,
+                triggerOn: [`no`, `partial`],
+                alert: false,
+                kicker: `Follow-up · Record Access`,
+                prompt: `Have you confirmed with the manufacturer how upstream/downstream economic operator lists will be provided to MSAs?`,
+                guidance: `Coordinate data access before MSA inquiries occur.`,
+                choices: [`Access protocol agreed`, `Pending`]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        id: 'cab',
+        name: `Conformity Assessment Bodies`,
+        shortRole: `Chapter IV, Recitals 95–105, Annex VIII`,
+        scopeTitle: `Who is accountable as a Conformity Assessment (Notified) Body?`,
+        scopeText: `Third-party bodies notified by national notifying authorities via NANDO to perform EU-type examinations (Module B+C) and full quality assurance assessments (Module H) for Important Class I/II and other products. Chapter IV notification rules became applicable on 11 June 2026.`,
+        scopeExemptions: `Transition rule: Bodies already accredited or notified under Reg (EU) 2019/881 or RED Delegated Reg (EU) 2022/30 must still be newly assessed and notified under the CRA, though authorities can leverage overlapping synergies (Recital 100).`,
+        duties: [
+          {
+            id: 'c1',
+            title: `Accreditation, impartiality & NANDO notification`,
+            citation: `Article 43, Recitals 98–104, Article 71`,
+            timing: `active`,
+            timingLabel: `ACTIVE NOW · Since 11 Jun 2026`,
+            question: `Have you secured accreditation (or equivalent national evaluation) and completed CRA notification via the NANDO system?`,
+            hint: `Applies even if already notified under RED Delegated Reg (EU) 2022/30 or Cybersecurity Act schemes (Recital 100).`,
+            allowNa: false,
+            followUps: [
+              {
+                id: `c1_f1`,
+                triggerOn: [`yes`, `partial`, `no`],
+                alert: false,
+                kicker: `Follow-up · Objection Window & Independence`,
+                prompt: `Have you verified independence, absence of conflicts of interest, cybersecurity staff competence, and completion of the Member State/Commission objection period?`,
+                guidance: `Recitals 98 & 104 prohibit operating as a notified body until doubts during the objection period are cleared.`,
+                choices: [`Notified & cleared in NANDO`, `Assessment underway`, `Not yet initiated`]
+              }
+            ]
+          },
+          {
+            id: 'c2',
+            title: `Assess BOTH product design & vulnerability-handling processes`,
+            citation: `Annex VIII Part II point 4, Conformity FAQ 17`,
+            timing: `upcoming`,
+            timingLabel: `Prep Active · Certs for 11 Dec 2027`,
+            question: `Do your Module B+C / Module H examination procedures verify BOTH technical design/development (Annex I Part I) AND manufacturer vulnerability-handling processes (Annex I Part II)?`,
+            hint: `Conformity FAQ 17 confirms Module B+C cannot be restricted to a subset of essential requirements—it covers both Parts I and II of Annex I.`,
+            allowNa: false,
+            followUps: [
+              {
+                id: `c2_f1`,
+                triggerOn: [`yes`, `partial`],
+                alert: false,
+                kicker: `Follow-up · Non-Harmonised Solutions Testing`,
+                prompt: `Where a manufacturer does not apply harmonised standards in full, do you conduct or oversee tests verifying their alternative solutions meet Annex I?`,
+                guidance: `Annex VIII Part II point 4.4 mandates testing alternative technical solutions where standards or technical specifications are not applied.`,
+                choices: [`Test protocols cover custom solutions`, `Standards-only workflow so far`]
+              }
+            ]
+          },
+          {
+            id: 'c3',
+            title: `Evaluation reports, certificates & reasoned refusals`,
+            citation: `Annex VIII Part II points 5–6`,
+            timing: `upcoming`,
+            timingLabel: `Prep Active · Certs for 11 Dec 2027`,
+            question: `Do your templates produce evaluation reports (released only with manufacturer consent, subject to notifying-authority duties), compliant certificates, and detailed written refusal reasons?`,
+            hint: `Certificates must include all data needed to evaluate manufactured products and allow in-service control.`,
+            allowNa: false,
+            followUps: [
+              {
+                id: `c3_f1`,
+                triggerOn: [`yes`, `partial`],
+                alert: false,
+                kicker: `Follow-up · Confidentiality Control`,
+                prompt: `Are access controls in place ensuring evaluation reports are never disclosed without manufacturer agreement (outside statutory notifying-authority duties)?`,
+                guidance: `Annex VIII Part II point 5 protects sensitive technical findings in evaluation reports.`,
+                choices: [`NDA & access controls verified`, `Pending review`]
+              }
+            ]
+          },
+          {
+            id: 'c4',
+            title: `SME-proportionate fee structure & risk-based testing`,
+            citation: `Recital 96`,
+            timing: `upcoming`,
+            timingLabel: `Prep Active · Certs for 11 Dec 2027`,
+            question: `When setting fees and examination plans, do you account for the needs of microenterprises, SMEs, and start-ups and apply tests on a risk-based approach?`,
+            hint: `Avoids unnecessary administrative or financial barriers for smaller manufacturers.`,
+            allowNa: false,
+            followUps: [
+              {
+                id: `c4_f1`,
+                triggerOn: [`no`, `partial`],
+                alert: false,
+                kicker: `Follow-up · Fee Schedule Calibration`,
+                prompt: `Have you published transparent SME fee tiers and risk-based test scoping criteria?`,
+                guidance: `Recital 96 expects tests to be applied only where appropriate following a risk-based approach.`,
+                choices: [`Fee schedule under revision`, `Not started`]
+              }
+            ]
+          },
+          {
+            id: 'c5',
+            title: `Subcontractor parity & notified-body coordination`,
+            citation: `Recitals 102 & 105`,
+            timing: `active`,
+            timingLabel: `ACTIVE NOW · Since 11 Jun 2026`,
+            question: `Do all conformity subcontractors and subsidiaries meet the exact same CRA requirements as your notified body, and do you coordinate with peer notified bodies?`,
+            hint: `Ensures uniform technical application across the EU without unnecessary burden on economic operators.`,
+            allowNa: true,
+            followUps: [
+              {
+                id: `c5_f1`,
+                triggerOn: [`yes`, `partial`],
+                alert: false,
+                kicker: `Follow-up · Subcontractor Auditing`,
+                prompt: `Are subcontractors periodically audited for competence, impartiality, and confidentiality?`,
+                guidance: `Recital 102 requires identical compliance across subsidiaries and subcontractors.`,
+                choices: [`Annual audit active`, `Initial vetting only`]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        id: 'authorities',
+        name: `Member States, MSAs, CSIRTs & ENISA`,
+        shortRole: `Arts. 5, 14, 16, 43, 57 · Institutional`,
+        scopeTitle: `Who is accountable among Public & EU Authorities?`,
+        scopeText: `Member States, national Notifying Authorities, Market Surveillance Authorities (MSAs), Public Procurers, Coordinator CSIRTs, and ENISA. CAB notification duties (11 Jun 2026) and Single Reporting Platform operations (11 Sep 2026) are already active.`,
+        scopeExemptions: `Scope note: Covers public-sector governance, SRP operations, procurement criteria, safeguard evaluations, and proportionate enforcement—without prejudice to Member States' national security and defence prerogatives (Art. 2(8), Art. 5(1), Recital 14).`,
+        duties: [
+          {
+            id: 'a1',
+            title: `Notifying Authorities & CAB staffing / capacity`,
+            citation: `Recitals 23, 95, 98, 103, 126`,
+            timing: `active`,
+            timingLabel: `ACTIVE NOW · Since 11 Jun 2026`,
+            question: `(Member States / Notifying Authorities) Have you designated notifying authorities, opened NANDO notifications, and allocated trained cybersecurity staff to avoid CAB bottlenecks?`,
+            hint: `Chapter IV applied from 11 June 2026 to ensure sufficient notified bodies are ready before 11 December 2027.`,
+            allowNa: true,
+            followUps: [
+              {
+                id: `a1_f1`,
+                triggerOn: [`yes`, `partial`],
+                alert: false,
+                kicker: `Follow-up · SME & Regulatory Sandbox Support`,
+                prompt: `Have you established training, regulatory sandboxes, or funding initiatives to assist microenterprises, SMEs, and start-ups?`,
+                guidance: `Recitals 94–97 and 127–128 highlight sandboxes, dedicated communication channels, and broadly understood documentation languages to cut translation costs for SMEs.`,
+                choices: [`Sandboxes / SME support active`, `Planned for 2027`, `Not yet established`]
+              }
+            ]
+          },
+          {
+            id: 'a2',
+            title: `Single Reporting Platform (SRP) & CSIRT dissemination`,
+            citation: `Article 14, Article 16, Recitals 65–73, Doc 10`,
+            timing: `active`,
+            timingLabel: `ACTIVE NOW · Since 11 Sep 2026`,
+            question: `(ENISA & Coordinator CSIRTs) Is the Single Reporting Platform operating securely, and are Coordinator CSIRTs informing MSAs and disseminating alerts across affected Member States without delay?`,
+            hint: `ENISA manages day-to-day SRP operations; CSIRTs must assess sensitivity and inform ENISA immediately of any cybersecurity-justified delay.`,
+            allowNa: true,
+            followUps: [
+              {
+                id: `a2_f1`,
+                triggerOn: [`yes`, `partial`, `no`],
+                alert: false,
+                kicker: `Follow-up · Delayed Dissemination & National Single Entry Points`,
+                prompt: `Are dissemination delays strictly limited to cybersecurity-related grounds (Delegated Reg (EU) 2026/881), and are national endpoints integrated with NIS2/GDPR single entry points?`,
+                guidance: `Recitals 70–72: ENISA must be informed immediately of any delay decision and timeline, and may recommend full dissemination if systemic internal-market risk exists.`,
+                choices: [`Delay & integration protocols live`, `SRP live — national integration ongoing`, `Gap in CSIRT/SRP protocol`]
+              },
+              {
+                id: `a2_f2`,
+                triggerOn: [`yes`, `partial`],
+                alert: false,
+                kicker: `Follow-up · European Vulnerability Database & Trend Reports`,
+                prompt: `Has ENISA established workflows to disclose fixed vulnerabilities (with manufacturer agreement) to the European vulnerability database and issue biennial trend reports?`,
+                guidance: `Recitals 66 & 69 require ENISA to submit a biennial technical report on emerging trends to the NIS2 Cooperation Group.`,
+                choices: [`Workflows established`, `In progress`]
+              }
+            ]
+          },
+          {
+            id: 'a3',
+            title: `MSA designation, Single Liaison Office & GDPR cooperation`,
+            citation: `Recitals 32, 107–108, Article 13(25)`,
+            timing: `upcoming`,
+            timingLabel: `Applies 11 Dec 2027 (Active Prep)`,
+            question: `(Member States & MSAs) Have you designated competent MSAs, appointed a Single Liaison Office under Reg (EU) 2019/1020, notified the Commission, and built cooperation with data protection authorities?`,
+            hint: `MSAs will also participate in the dedicated CRA ADCO and aggregate anonymised SBOM dependency data.`,
+            allowNa: true,
+            followUps: [
+              {
+                id: `a3_f1`,
+                triggerOn: [`yes`, `partial`],
+                alert: false,
+                kicker: `Follow-up · ADCO & Confidentiality`,
+                prompt: `Are MSA processes ready to share anonymised, aggregated SBOM dependency data with ADCO while protecting SBOM confidentiality?`,
+                guidance: `Recitals 22 & 119 require strict confidentiality over raw SBOMs and business data.`,
+                choices: [`ADCO & confidentiality protocols ready`, `Pending`]
+              }
+            ]
+          },
+          {
+            id: 'a4',
+            title: `Public procurement cybersecurity criteria`,
+            citation: `Article 5(2), Recital 13`,
+            timing: `upcoming`,
+            timingLabel: `Applies 11 Dec 2027`,
+            question: `(Member States / Public Procurers) Do public procurement rules ensure Annex I essential requirements and manufacturers' vulnerability-handling capabilities are considered in tenders?`,
+            hint: `Applies without prejudice to Public Procurement Directives 2014/24/EU and 2014/25/EU.`,
+            allowNa: true,
+            followUps: [
+              {
+                id: `a4_f1`,
+                triggerOn: [`yes`, `partial`],
+                alert: false,
+                kicker: `Follow-up · Stricter Sectoral / National Security Criteria`,
+                prompt: `Where stricter requirements are imposed (e.g., for NIS2 essential entities or defence), have they been verified as necessary, proportionate, and consistent with Union law?`,
+                guidance: `Article 5(1) permits stricter procurement/use criteria where proportionate and lawful.`,
+                choices: [`Procurement templates updated`, `In progress`]
+              }
+            ]
+          },
+          {
+            id: 'a5',
+            title: `Safeguard evaluations, recalls & coordinated sweeps`,
+            citation: `Article 57, Recitals 110–115`,
+            timing: `upcoming`,
+            timingLabel: `Applies 11 Dec 2027`,
+            question: `(MSAs, ENISA & Commission) Are safeguard procedures ready to order corrective measures, withdrawal, or recall even for formally compliant products presenting significant cybersecurity risks?`,
+            hint: `Member States must immediately inform the Commission and other Member States of national provisional measures (Art. 57(3)).`,
+            allowNa: true,
+            followUps: [
+              {
+                id: `a5_f1`,
+                triggerOn: [`yes`, `partial`],
+                alert: false,
+                kicker: `Follow-up · Joint Sweeps & Exceptional EU Intervention`,
+                prompt: `Are MSAs ready to execute joint sweeps (including non-technical risk factors) proposed by ENISA and enforce exceptional Commission implementing acts under Article 57(9)?`,
+                guidance: `Recitals 112–115 enable ENISA to propose sweep categories and support emergency Commission evaluations when national measures have not resolved widespread risk.`,
+                choices: [`Sweep & Art. 57 protocols ready`, `Pending coordination`]
+              }
+            ]
+          },
+          {
+            id: 'a6',
+            title: `Proportionate administrative fines & researcher safe-harbour`,
+            citation: `Article 64(10), Recitals 75, 120–122`,
+            timing: `upcoming`,
+            timingLabel: `Applies 11 Dec 2027`,
+            question: `(Member States & MSAs) Do national enforcement laws exempt micro/small enterprises from fines for missing the 24h early-warning deadline, exempt OSS stewards from pecuniary fines, and protect good-faith security researchers?`,
+            hint: `Recital 75 encourages non-prosecution guidelines and civil-liability exemptions for good-faith vulnerability researchers; Recital 122 encourages reinvesting fine revenues into cybersecurity skills and SME capacity.`,
+            allowNa: true,
+            followUps: [
+              {
+                id: `a6_f1`,
+                triggerOn: [`no`, `partial`],
+                alert: true,
+                kicker: `Follow-up · Statutory Penalty Exclusions`,
+                prompt: `Have national transposing penalty schedules explicitly excluded prohibited pecuniary penalties under Recital 120 and Article 64(10)?`,
+                guidance: `Member States must not impose other kinds of pecuniary penalties where the CRA excludes administrative fines.`,
+                choices: [`Exclusion check underway`, `Not checked`]
+              }
+            ]
+          }
+        ]
+      }
+    ];
+
+    let appState = {
+      activePartyId: 'manufacturer',
+      activeFilter: 'all',
+      answers: {},
+      followUps: {},
+      notes: {}
+    };
+
+    function getParty(id) {
+      return PARTIES.find(function(p) { return p.id === id; }) || PARTIES[0];
+    }
+
+    function isFollowUpVisible(fu, mainAns) {
+      if (!mainAns) return false;
+      return fu.triggerOn.indexOf(mainAns) !== -1;
+    }
+
+    function computePartyStats(party) {
+      const total = party.duties.length;
+      let answered = 0;
+      let yesCount = 0;
+      let partialCount = 0;
+      let noCount = 0;
+      let naCount = 0;
+      let activeGaps = 0;
+      let pendingFollowUps = 0;
+      let triggeredFollowUps = 0;
+
+      party.duties.forEach(function(d) {
+        const ans = appState.answers[d.id];
+        if (ans) {
+          answered += 1;
+          if (ans === 'yes') yesCount += 1;
+          else if (ans === 'partial') partialCount += 1;
+          else if (ans === 'no') noCount += 1;
+          else if (ans === 'na') naCount += 1;
+
+          if ((ans === 'no' || ans === 'partial') && d.timing === 'active') {
+            activeGaps += 1;
+          }
+
+          d.followUps.forEach(function(fu) {
+            if (isFollowUpVisible(fu, ans)) {
+              triggeredFollowUps += 1;
+              if (!appState.followUps[fu.id]) {
+                pendingFollowUps += 1;
+              }
+            }
+          });
+        }
+      });
+
+      return {
+        total: total,
+        answered: answered,
+        yesCount: yesCount,
+        partialCount: partialCount,
+        noCount: noCount,
+        naCount: naCount,
+        gapTotal: noCount + partialCount,
+        activeGaps: activeGaps,
+        triggeredFollowUps: triggeredFollowUps,
+        pendingFollowUps: pendingFollowUps
+      };
+    }
+
+    function computeGlobalCounts() {
+      let totalDuties = 0;
+      let totalAnswered = 0;
+      PARTIES.forEach(function(p) {
+        const s = computePartyStats(p);
+        totalDuties += s.total;
+        totalAnswered += s.answered;
+      });
+      return { totalDuties: totalDuties, totalAnswered: totalAnswered };
+    }
+
+    function renderPartyGrid() {
+      const grid = document.getElementById('party-grid');
+      if (!grid) return;
+      grid.innerHTML = '';
+
+      PARTIES.forEach(function(p) {
+        const stats = computePartyStats(p);
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'party-btn';
+        btn.setAttribute('aria-pressed', p.id === appState.activePartyId ? 'true' : 'false');
+        btn.onclick = function() { selectParty(p.id); };
+
+        const title = document.createElement('span');
+        title.className = 'party-btn-title';
+        title.textContent = p.name;
+
+        const sub = document.createElement('span');
+        sub.className = 'party-btn-meta';
+        sub.innerHTML = `<span>${p.shortRole}</span><span>${stats.answered}/${stats.total}</span>`;
+
+        btn.appendChild(title);
+        btn.appendChild(sub);
+        grid.appendChild(btn);
+      });
+
+      const global = computeGlobalCounts();
+      const globalEl = document.getElementById('overall-progress-label');
+      if (globalEl) {
+        globalEl.textContent = `${global.totalAnswered} of ${global.totalDuties} total duties answered`;
+      }
+    }
+
+    function renderSummaryStrip(party) {
+      const strip = document.getElementById('summary-strip');
+      const nameInline = document.getElementById('active-party-name-inline');
+      if (nameInline) nameInline.textContent = party.name;
+      if (!strip) return;
+
+      const s = computePartyStats(party);
+      const pct = s.total > 0 ? Math.round((s.answered / s.total) * 100) : 0;
+
+      strip.innerHTML = `
+        <div class="inset-figure">
+          <span class="figure-label">Questionnaire Progress</span>
+          <span class="figure-value">${s.answered} / ${s.total}</span>
+          <span class="figure-desc">${pct}% of duties reviewed (${s.triggeredFollowUps} follow-ups triggered)</span>
+        </div>
+        <div class="inset-figure inset-figure--positive">
+          <span class="figure-label">Duties Completed</span>
+          <span class="figure-value">${s.yesCount}${s.naCount > 0 ? ` (+${s.naCount} N/A)` : ''}</span>
+          <span class="figure-desc">Confirmed fulfilled under CRA</span>
+        </div>
+        <div class="inset-figure ${s.activeGaps > 0 ? 'inset-figure--error' : 'inset-figure--warning'}">
+          <span class="figure-label">Active 2026 Gaps</span>
+          <span class="figure-value">${s.activeGaps}</span>
+          <span class="figure-desc">${s.activeGaps > 0 ? 'Immediate breach risk (rules active now)' : 'No 2026 active-rule gaps flagged'}</span>
+        </div>
+        <div class="inset-figure ${s.pendingFollowUps > 0 ? 'inset-figure--warning' : ''}">
+          <span class="figure-label">Pending Follow-ups</span>
+          <span class="figure-value">${s.pendingFollowUps}</span>
+          <span class="figure-desc">${s.gapTotal} total gap/partial duties flagged</span>
+        </div>
+      `;
+    }
+
+    function renderScopeCallout(party) {
+      const el = document.getElementById('party-scope-callout');
+      if (!el) return;
+      el.innerHTML = `
+        <h2>${party.scopeTitle}</h2>
+        <p>${party.scopeText}</p>
+        <p class="inset-callout-meta"><strong>Boundary &amp; Exemptions:</strong> ${party.scopeExemptions}</p>
+      `;
+    }
+
+    function dutyMatchesFilter(duty) {
+      const ans = appState.answers[duty.id];
+      if (appState.activeFilter === 'unanswered') return !ans;
+      if (appState.activeFilter === 'gaps') return ans === 'no' || ans === 'partial';
+      if (appState.activeFilter === 'active') return duty.timing === 'active';
+      return true;
+    }
+
+    function renderDuties(party) {
+      const list = document.getElementById('duty-list');
+      if (!list) return;
+      list.innerHTML = '';
+
+      const filtered = party.duties.filter(dutyMatchesFilter);
+      if (filtered.length === 0) {
+        list.innerHTML = `
+          <div class="empty-state">
+            <h3>No duties match this filter</h3>
+            <p>There are no ${party.name.toLowerCase()} obligations matching the selected filter right now.</p>
+            <button type="button" class="button button--secondary" onclick="setFilter('all')">Show all duties for ${party.name}</button>
+          </div>
+        `;
+        return;
+      }
+
+      party.duties.forEach(function(duty, index) {
+        if (!dutyMatchesFilter(duty)) return;
+
+        const ans = appState.answers[duty.id] || '';
+        const isGap = ans === 'no' || ans === 'partial';
+
+        const card = document.createElement('article');
+        card.className = `duty-item ${ans === 'no' ? 'duty-item--gap' : ''}`;
+        card.id = `duty-${duty.id}`;
+
+        let tagClass = 'status-tag';
+        if (ans === 'yes') tagClass = 'status-tag status-tag--done';
+        else if (ans === 'no') tagClass = 'status-tag status-tag--gap';
+        else if (duty.timing === 'active') tagClass = 'status-tag status-tag--active';
+
+        const tagText = ans === 'yes' ? `Completed · ${duty.timingLabel}` :
+                        ans === 'no' ? `Gap Flagged · ${duty.timingLabel}` :
+                        duty.timingLabel;
+
+        const headerHtml = `
+          <div class="duty-header">
+            <span class="step-badge" aria-hidden="true">${index + 1}</span>
+            <div class="duty-title-wrap">
+              <div class="duty-title-row">
+                <h3 class="duty-title">${duty.title}</h3>
+                <span class="${tagClass}">${tagText}</span>
+              </div>
+              <div class="duty-citation">Legal basis: ${duty.citation}</div>
+            </div>
+          </div>
+          <p class="duty-question">${duty.question}</p>
+          <p class="duty-hint">${duty.hint}</p>
+        `;
+        card.innerHTML = headerHtml;
+
+        const fieldset = document.createElement('fieldset');
+        fieldset.className = 'answer-fieldset';
+        const legend = document.createElement('legend');
+        legend.className = 'answer-legend';
+        legend.textContent = `Did your organisation fulfil this duty?`;
+        fieldset.appendChild(legend);
+
+        const optRow = document.createElement('div');
+        optRow.className = 'answer-options';
+        optRow.setAttribute('role', 'radiogroup');
+
+        const options = [
+          { val: 'yes', label: `Yes — Completed` },
+          { val: 'partial', label: `In Progress / Partial` },
+          { val: 'no', label: `No — Not Yet Done` }
+        ];
+        if (duty.allowNa) {
+          options.push({ val: 'na', label: `Not Applicable` });
+        }
+
+        options.forEach(function(opt) {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'choice-btn';
+          btn.setAttribute('role', 'radio');
+          btn.setAttribute('data-val', opt.val);
+          btn.setAttribute('aria-checked', ans === opt.val ? 'true' : 'false');
+          btn.textContent = opt.label;
+          btn.onclick = function() { setDutyAnswer(duty.id, opt.val); };
+          optRow.appendChild(btn);
+        });
+
+        fieldset.appendChild(optRow);
+        card.appendChild(fieldset);
+
+        /* Dynamic Follow-up Questions */
+        const visibleFollowUps = duty.followUps.filter(function(fu) {
+          return isFollowUpVisible(fu, ans);
+        });
+
+        if (visibleFollowUps.length > 0) {
+          const fuStack = document.createElement('div');
+          fuStack.className = 'followup-stack';
+
+          visibleFollowUps.forEach(function(fu) {
+            const fuBox = document.createElement('div');
+            fuBox.className = `followup-box ${fu.alert ? 'followup-box--alert' : ''}`;
+            fuBox.id = `fu-${fu.id}`;
+
+            const fuVal = appState.followUps[fu.id] || '';
+            fuBox.innerHTML = `
+              <span class="followup-kicker">${fu.kicker}</span>
+              <p class="followup-prompt">${fu.prompt}</p>
+              <p class="${fu.alert ? 'followup-guidance-error' : 'followup-guidance'}">${fu.guidance}</p>
+            `;
+
+            const fuOpts = document.createElement('div');
+            fuOpts.className = 'answer-options';
+            fuOpts.setAttribute('role', 'radiogroup');
+            fuOpts.setAttribute('aria-label', fu.prompt);
+
+            fu.choices.forEach(function(ch) {
+              const cBtn = document.createElement('button');
+              cBtn.type = 'button';
+              cBtn.className = 'choice-btn';
+              cBtn.setAttribute('role', 'radio');
+              cBtn.setAttribute('aria-checked', fuVal === ch ? 'true' : 'false');
+              cBtn.textContent = ch;
+              cBtn.onclick = function() { setFollowUpAnswer(fu.id, ch); };
+              fuOpts.appendChild(cBtn);
+            });
+
+            fuBox.appendChild(fuOpts);
+            fuStack.appendChild(fuBox);
+          });
+
+          card.appendChild(fuStack);
+        }
+
+        /* Evidence / Action Note Field (always-visible label above) */
+        const noteWrap = document.createElement('div');
+        noteWrap.className = 'note-field';
+        const noteId = `note-${duty.id}`;
+        const noteLabel = document.createElement('label');
+        noteLabel.className = 'note-label';
+        noteLabel.setAttribute('for', noteId);
+        noteLabel.textContent = isGap
+          ? `Remediation plan, owner, or target date (Duty ${index + 1})`
+          : `Evidence reference or scope note (Duty ${index + 1}, optional)`;
+
+        const noteHint = document.createElement('span');
+        noteHint.className = 'note-hint';
+        noteHint.textContent = ans === 'na'
+          ? `Explain why this duty does not apply to your product or role.`
+          : `Included in your exported audit report.`;
+
+        const textarea = document.createElement('textarea');
+        textarea.id = noteId;
+        textarea.className = 'note-input';
+        textarea.rows = 2;
+        textarea.value = appState.notes[duty.id] || '';
+        textarea.oninput = function() { setDutyNote(duty.id, textarea.value); };
+
+        noteWrap.appendChild(noteLabel);
+        noteWrap.appendChild(noteHint);
+        noteWrap.appendChild(textarea);
+        card.appendChild(noteWrap);
+
+        list.appendChild(card);
+      });
+    }
+
+    function renderSideColumn(party) {
+      /* 1. Follow-up & Gap Queue */
+      const queueEl = document.getElementById('followup-queue');
+      if (queueEl) {
+        const items = [];
+        party.duties.forEach(function(d, idx) {
+          const ans = appState.answers[d.id];
+          if (ans === 'no' || ans === 'partial') {
+            items.push({
+              urgent: d.timing === 'active',
+              dutyId: d.id,
+              label: `Duty ${idx + 1}: ${d.title}`,
+              status: ans === 'no' ? (d.timing === 'active' ? `Active 2026 Gap` : `Not Done`) : `In Progress / Partial`
+            });
+          }
+          if (ans) {
+            d.followUps.forEach(function(fu) {
+              if (isFollowUpVisible(fu, ans) && !appState.followUps[fu.id]) {
+                items.push({
+                  urgent: fu.alert || d.timing === 'active',
+                  dutyId: d.id,
+                  label: `Unanswered follow-up (Duty ${idx + 1})`,
+                  status: fu.prompt
+                });
+              }
+            });
+          }
+        });
+
+        items.sort(function(a, b) {
+          return (b.urgent ? 1 : 0) - (a.urgent ? 1 : 0);
+        });
+
+        if (items.length === 0) {
+          queueEl.innerHTML = `<p style="margin: 0; color: var(--on-surface-variant); font-size: 0.9375rem;">No open gaps or unanswered follow-up questions for ${party.name}. Answer duties on the left to surface triggered follow-ups.</p>`;
+        } else {
+          const ul = document.createElement('ul');
+          ul.className = 'queue-list';
+          items.forEach(function(item) {
+            const li = document.createElement('li');
+            li.className = `queue-item ${item.urgent ? 'queue-item--urgent' : ''}`;
+
+            const btn = document.createElement('button');
+            btn.type = 'button';
+            btn.className = 'table-link-btn';
+            btn.textContent = item.label;
+            btn.onclick = function() { jumpToDuty(item.dutyId); };
+
+            const desc = document.createElement('span');
+            desc.style.fontSize = '0.8125rem';
+            desc.style.color = item.urgent ? 'var(--error)' : 'var(--on-surface-variant)';
+            desc.style.fontWeight = item.urgent ? '700' : '400';
+            desc.textContent = item.status;
+
+            li.appendChild(btn);
+            li.appendChild(desc);
+            ul.appendChild(li);
+          });
+          queueEl.innerHTML = '';
+          queueEl.appendChild(ul);
+        }
+      }
+
+      /* 2. All Parties Table */
+      const tbody = document.getElementById('all-parties-tbody');
+      if (tbody) {
+        tbody.innerHTML = '';
+        PARTIES.forEach(function(p) {
+          const s = computePartyStats(p);
+          const tr = document.createElement('tr');
+          const tdName = document.createElement('td');
+          const linkBtn = document.createElement('button');
+          linkBtn.type = 'button';
+          linkBtn.className = 'table-link-btn';
+          linkBtn.textContent = p.name;
+          if (p.id === party.id) {
+            linkBtn.style.color = 'var(--on-surface)';
+          }
+          linkBtn.onclick = function() { selectParty(p.id); };
+          tdName.appendChild(linkBtn);
+
+          const tdDone = document.createElement('td');
+          tdDone.className = 'num';
+          tdDone.textContent = `${s.answered}/${s.total}`;
+
+          const tdGaps = document.createElement('td');
+          tdGaps.className = 'num';
+          tdGaps.textContent = String(s.gapTotal);
+          if (s.activeGaps > 0) {
+            tdGaps.style.color = 'var(--error)';
+            tdGaps.style.fontWeight = '800';
+          }
+
+          tr.appendChild(tdName);
+          tr.appendChild(tdDone);
+          tr.appendChild(tdGaps);
+          tbody.appendChild(tr);
+        });
+      }
+    }
+
+    function updateFilterButtons() {
+      const filters = ['all', 'unanswered', 'gaps', 'active'];
+      filters.forEach(function(f) {
+        const btn = document.getElementById(`filter-${f}`);
+        if (btn) {
+          btn.setAttribute('aria-pressed', appState.activeFilter === f ? 'true' : 'false');
+        }
+      });
+    }
+
+    function renderAll() {
+      const party = getParty(appState.activePartyId);
+      renderPartyGrid();
+      renderSummaryStrip(party);
+      renderScopeCallout(party);
+      updateFilterButtons();
+      renderDuties(party);
+      renderSideColumn(party);
+    }
+
+    function showFeedback(text) {
+      const el = document.getElementById('save-feedback');
+      if (!el) return;
+      el.textContent = text;
+    }
+
+    function selectParty(partyId) {
+      appState.activePartyId = partyId;
+      disarmResetButton();
+      renderAll();
+      persistState();
+    }
+
+    function setFilter(filterName) {
+      appState.activeFilter = filterName;
+      const party = getParty(appState.activePartyId);
+      updateFilterButtons();
+      renderDuties(party);
+      persistState();
+    }
+
+    function setDutyAnswer(dutyId, val) {
+      if (appState.answers[dutyId] === val) {
+        delete appState.answers[dutyId];
+      } else {
+        appState.answers[dutyId] = val;
+      }
+      disarmResetButton();
+      renderAll();
+      showFeedback(`Saved response`);
+      persistState();
+    }
+
+    function setFollowUpAnswer(fuId, val) {
+      if (appState.followUps[fuId] === val) {
+        delete appState.followUps[fuId];
+      } else {
+        appState.followUps[fuId] = val;
+      }
+      renderAll();
+      showFeedback(`Saved follow-up`);
+      persistState();
+    }
+
+    function setDutyNote(dutyId, text) {
+      if (text && text.trim().length > 0) {
+        appState.notes[dutyId] = text;
+      } else {
+        delete appState.notes[dutyId];
+      }
+      showFeedback(`Note saved`);
+      persistState();
+    }
+
+    function jumpToDuty(dutyId) {
+      if (appState.activeFilter !== 'all') {
+        appState.activeFilter = 'all';
+        updateFilterButtons();
+        renderDuties(getParty(appState.activePartyId));
+      }
+      const el = document.getElementById(`duty-${dutyId}`);
+      if (el) {
+        el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+    }
+
+    function disarmResetButton() {
+      const btn = document.getElementById('reset-party-btn');
+      if (!btn) return;
+      btn.dataset.armed = 'false';
+      btn.className = 'button button--secondary';
+      btn.textContent = `Reset this party`;
+    }
+
+    function resetCurrentParty(btn) {
+      if (!btn) return;
+      if (btn.dataset.armed !== 'true') {
+        btn.dataset.armed = 'true';
+        btn.className = 'button button--danger-armed';
+        btn.textContent = `Click again to confirm reset`;
+        return;
+      }
+      const party = getParty(appState.activePartyId);
+      party.duties.forEach(function(d) {
+        delete appState.answers[d.id];
+        delete appState.notes[d.id];
+        d.followUps.forEach(function(fu) {
+          delete appState.followUps[fu.id];
+        });
+      });
+      disarmResetButton();
+      renderAll();
+      showFeedback(`Cleared responses for ${party.name}`);
+      persistState();
+    }
+
+    function csvEscape(str) {
+      const s = String(str == null ? '' : str).replace(/\r?\n/g, ' ');
+      return `"${s.replace(/"/g, '""')}"`;
+    }
+
+    function exportAuditReport(format) {
+      const stamp = `2026-12-22`;
+      if (format === 'csv') {
+        const rows = [
+          [`Party`, `Duty No`, `Duty Title`, `Legal Basis`, `Timing`, `Duty Response`, `Follow-Up Prompts & Responses`, `Notes`]
+        ];
+        PARTIES.forEach(function(p) {
+          p.duties.forEach(function(d, idx) {
+            const ans = appState.answers[d.id] || `Unanswered`;
+            const fuList = d.followUps
+              .filter(function(fu) { return isFollowUpVisible(fu, appState.answers[d.id]); })
+              .map(function(fu) {
+                return `${fu.prompt} -> ${appState.followUps[fu.id] || 'Unanswered'}`;
+              })
+              .join(` | `);
+            const note = appState.notes[d.id] || ``;
+            rows.push([p.name, idx + 1, d.title, d.citation, d.timingLabel, ans, fuList, note]);
+          });
+        });
+        const csvContent = rows.map(function(r) {
+          return r.map(csvEscape).join(`,`);
+        }).join(`\n`);
+
+        if (window.notebookAppApi && typeof window.notebookAppApi.triggerFileDownload === 'function') {
+          window.notebookAppApi.triggerFileDownload({
+            content: csvContent,
+            contentType: 'text/csv',
+            encoding: 'UTF-8',
+            filename: `cra-duty-audit-${stamp}.csv`
+          });
+          showFeedback(`Exported CSV report`);
+        } else {
+          fallbackDownload(csvContent, 'text/csv', `cra-duty-audit-${stamp}.csv`);
+        }
+        return;
+      }
+
+      const lines = [
+        `EU CYBER RESILIENCE ACT (REGULATION (EU) 2024/2847) — ACCOUNTABLE PARTY AUDIT REPORT`,
+        `Generated: ${stamp} (Active rules: CAB Notifications since 11 Jun 2026; Art. 14 SRP Reporting since 11 Sep 2026; Full CRA: 11 Dec 2027)`,
+        `========================================================================================`,
+        ``
+      ];
+      PARTIES.forEach(function(p) {
+        const s = computePartyStats(p);
+        lines.push(`${p.name.toUpperCase()} (${p.shortRole}) — Answered: ${s.answered}/${s.total} | Completed: ${s.yesCount} | Gaps/Partial: ${s.gapTotal} | Active 2026 Gaps: ${s.activeGaps}`);
+        lines.push(`----------------------------------------------------------------------------------------`);
+        p.duties.forEach(function(d, idx) {
+          const ans = appState.answers[d.id] || `UNANSWERED`;
+          lines.push(`  ${idx + 1}. ${d.title} [${d.citation}] — ${d.timingLabel}`);
+          lines.push(`     Response: ${ans.toUpperCase()}`);
+          d.followUps.forEach(function(fu) {
+            if (isFollowUpVisible(fu, appState.answers[d.id])) {
+              lines.push(`     Follow-up: ${fu.prompt}`);
+              lines.push(`       -> ${appState.followUps[fu.id] || 'UNANSWERED'}`);
+            }
+          });
+          if (appState.notes[d.id]) {
+            lines.push(`     Note: ${appState.notes[d.id]}`);
+          }
+          lines.push(``);
+        });
+        lines.push(``);
+      });
+
+      const txtContent = lines.join(`\n`);
+      if (window.notebookAppApi && typeof window.notebookAppApi.triggerFileDownload === 'function') {
+        window.notebookAppApi.triggerFileDownload({
+          content: txtContent,
+          contentType: 'text/plain',
+          encoding: 'UTF-8',
+          filename: `cra-duty-audit-${stamp}.txt`
+        });
+        showFeedback(`Exported TXT audit report`);
+      } else {
+        fallbackDownload(txtContent, 'text/plain', `cra-duty-audit-${stamp}.txt`);
+      }
+    }
+
+    function fallbackDownload(content, mime, filename) {
+      const blob = new Blob([content], { type: mime });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = filename;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      showFeedback(`Downloaded ${filename}`);
+    }
+
+    async function persistState() {
+      if (!window.notebookAppApi || typeof window.notebookAppApi.setAppState !== 'function') return;
+      try {
+        await window.notebookAppApi.setAppState(appState);
+      } catch (err) {
+        // Ignore transient host storage errors
+      }
+    }
+
+    async function initApp() {
+      if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === 'function') {
+        try {
+          const saved = await window.notebookAppApi.getAppState();
+          if (saved && typeof saved === 'object') {
+            if (typeof saved.activePartyId === 'string') appState.activePartyId = saved.activePartyId;
+            if (typeof saved.activeFilter === 'string') appState.activeFilter = saved.activeFilter;
+            if (saved.answers && typeof saved.answers === 'object') appState.answers = saved.answers;
+            if (saved.followUps && typeof saved.followUps === 'object') appState.followUps = saved.followUps;
+            if (saved.notes && typeof saved.notes === 'object') appState.notes = saved.notes;
+          }
+        } catch (err) {
+          // Proceed with empty initial state
+        }
+      }
+
+      renderAll();
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === 'function') {
+        window.notebookAppApi.notifyAppReady();
+      }
+    }
+
+    initApp();
+  </script>
+</body>
+</html>

@@ -1,3 +1,4 @@
+import { related } from "../data/questionnaire";
 import { useProject } from "../data/projects";
 import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
@@ -39,6 +40,7 @@ function Choices({
 }
 export default function Examiner() {
   const {
+    entries,
     project,
     projects,
     select,
@@ -62,6 +64,9 @@ export default function Examiner() {
   const items = reqs.filter((r) => f.includes(profile.scope.indexOf(r.reg))),
     available = items.filter((r) => r.ev < 0 || d.includes(sources[r.ev])),
     gaps = available.filter((r) => r.gap).length;
+  const targets = available.filter(
+    (r) => r.gap && entries.some(({ d }) => related(d, [r]).length),
+  );
   const logs = [
     d.length + " documents discovered",
     facts.filter((x) => d.includes(x[2])).length + " facts extracted",
@@ -126,6 +131,19 @@ export default function Examiner() {
                 excluded documents. Links open the full project baseline.
               </p>
               <div className="row mt-4">
+                {targets.length > 0 && (
+                  <Link
+                    className="btn"
+                    to={
+                      "/guided?gaps=" +
+                      targets.map((r) => r.id).join(",") +
+                      "&project=" +
+                      encodeURIComponent(active)
+                    }
+                  >
+                    Resolve assessment gaps →
+                  </Link>
+                )}
                 <Link to="/assessment">Compliance Matrix</Link>
                 <Link to="/findings">Findings</Link>
                 <Link to="/reports">Reports</Link>
